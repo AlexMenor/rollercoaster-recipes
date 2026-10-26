@@ -26,6 +26,9 @@ export interface UiStrings {
   songLabel: string;
   pairsWith: string;
   stepPhoto: string;
+  step: string;
+  forThisStep: string;
+  portion: Record<'some' | 'remaining' | 'reserved' | 'divided', string>;
   photoPlaceholder: string;
   /** Display labels for measurement units (pcs is never shown). */
   units: Record<Unit, string>;
@@ -59,6 +62,9 @@ export const ui: Record<Locale, UiStrings> = {
     songLabel: "This recipe's song",
     pairsWith: 'Goes great with this',
     stepPhoto: 'Step photo',
+    step: 'Step',
+    forThisStep: 'For this step',
+    portion: { some: 'Use some of the total:', remaining: 'Use the remainder of:', reserved: 'Use the reserved portion of:', divided: 'Divide between uses:' },
     photoPlaceholder: 'Photo coming soon',
     units: {
       g: 'g',
@@ -100,6 +106,9 @@ export const ui: Record<Locale, UiStrings> = {
     songLabel: 'Bu tarifin şarkısı',
     pairsWith: 'Bununla çok iyi gider',
     stepPhoto: 'Adım fotoğrafı',
+    step: 'Adım',
+    forThisStep: 'Bu adım için',
+    portion: { some: 'Toplamın bir kısmını kullanın:', remaining: 'Kalanını kullanın:', reserved: 'Ayrılan kısmını kullanın:', divided: 'Kullanımlar arasında paylaştırın:' },
     photoPlaceholder: 'Fotoğraf yakında',
     units: {
       g: 'g',
@@ -141,6 +150,9 @@ export const ui: Record<Locale, UiStrings> = {
     songLabel: 'La canción de esta receta',
     pairsWith: 'Combina muy bien con',
     stepPhoto: 'Foto del paso',
+    step: 'Paso',
+    forThisStep: 'Para este paso',
+    portion: { some: 'Usa parte del total:', remaining: 'Usa el resto de:', reserved: 'Usa la parte reservada de:', divided: 'Reparte entre los usos:' },
     photoPlaceholder: 'Foto próximamente',
     units: {
       g: 'g',

@@ -9,7 +9,7 @@ const recipe: Recipe = {
   origin: { en: 'Turkey', tr: 'Türkiye', es: 'Turquía' },
   picture,
   servings: { default: 3, min: 1, max: 6 },
-  spotifyTrackId: '1smXC6H0O8po3P4bS7MrgC',
+  spotifyTrackId: '5EkbLi5GqMfO9ei6hJi4K7',
   ingredients: [
     {
       amount: 1,
@@ -40,6 +40,8 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      illustration: 'rinse',
+      ingredients: [{ ingredient: 0 }],
       text: {
         en: 'Rinse the rice very well until the water runs as clear as possible, then drain. There is no need to soak it.',
         tr: 'Pirinci, suyu olabildiğince berraklaşana kadar çok iyi yıkayın ve süzün. Bekletmenize gerek yok.',
@@ -47,6 +49,8 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'meltButter',
+      ingredients: [{ ingredient: 2 }, { ingredient: 3 }, { ingredient: 0 }],
       text: {
         en: 'Melt the butter with the vegetable oil in a pot. Add the rice and sauté over medium heat for 2-3 minutes.',
         tr: 'Tereyağını sıvı yağla birlikte tencerede eritin. Pirinci ekleyip orta ateşte 2-3 dakika kavurun.',
@@ -54,6 +58,8 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'addWater',
+      ingredients: [{ ingredient: 1 }, { ingredient: 4 }],
       text: {
         en: 'Add the hot water and salt. Wait for it to come to a boil over medium heat.',
         tr: 'Sıcak suyu ve tuzu ekleyin. Orta ateşte kaynamasını bekleyin.',
@@ -61,6 +67,8 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'coveredPot',
+      ingredients: [],
       text: {
         en: 'Once it boils, cover the pot and turn the heat down to its lowest setting. Cook for about 10-12 minutes, until the water is absorbed. Do not stir.',
         tr: 'Kaynayınca kapağı kapatıp en kısık ateşe alın. Suyunu çekene kadar yaklaşık 10-12 dakika pişirin. Karıştırmayın.',
@@ -68,6 +76,8 @@ const recipe: Recipe = {
       },
     },
     {
+      useRecipePicture: true,
+      ingredients: [],
       text: {
         en: 'Once the water is absorbed, turn off the heat and let the rice rest with the lid on for 10 minutes. Gently fluff and serve.',
         tr: 'Suyunu çekince ocağı kapatın ve kapağı kapalı şekilde 10 dakika dinlendirin. Sonra nazikçe karıştırıp servis edin.',

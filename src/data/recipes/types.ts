@@ -21,9 +21,22 @@ export interface Ingredient {
   name: Localized<string>;
 }
 
+export type StepIllustration = 'chop' | 'mix' | 'pan' | 'pot' | 'bake' | 'rest' | 'blend' | 'serve' | 'rinse' | 'meltButter' | 'addWater' | 'coveredPot';
+
+export interface StepIngredient {
+  /** Index in the recipe's ingredient list, shared by every locale. */
+  ingredient: number;
+  /** For ingredients split across steps without a measured split. */
+  portion?: 'some' | 'remaining' | 'reserved' | 'divided';
+}
+
 export interface Step {
+  ingredients?: StepIngredient[];
+  illustration?: StepIllustration;
   text: Localized<string>;
   photo?: ImageMetadata;
+  /** Reuse the recipe's single picture source for a finished-dish step. */
+  useRecipePicture?: boolean;
 }
 
 export interface CookingInfo {

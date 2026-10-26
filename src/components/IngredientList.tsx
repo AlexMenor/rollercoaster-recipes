@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
+import ServingControl from './ServingControl';
 import { formatAmount } from '../lib/format';
 import type { Unit } from '../data/recipes/types';
 
@@ -14,15 +15,13 @@ export interface IngredientRow {
 interface Props {
   ingredients: IngredientRow[];
   servings: { default: number; min: number; max: number };
+  count: number;
+  onCountChange: (count: number) => void;
   labels: { heading: string; servings: string; optional: string; units: Record<Unit, string> };
 }
 
-export default function IngredientList({ ingredients, servings, labels }: Props) {
-  const [count, setCount] = useState(servings.default);
+export default function IngredientList({ ingredients, servings, labels, count, onCountChange }: Props) {
   const scale = count / servings.default;
-
-  const change = (delta: number) =>
-    setCount((cur) => Math.max(servings.min, Math.min(servings.max, cur + delta)));
 
   let lastGroup: string | undefined;
 
@@ -30,33 +29,7 @@ export default function IngredientList({ ingredients, servings, labels }: Props)
     <div className="rounded-lg bg-surface p-6 shadow-elev-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="m-0 font-heading text-[26px]">{labels.heading}</h2>
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-ink/70">{labels.servings}</span>
-          <button
-            type="button"
-            onClick={() => change(-1)}
-            disabled={count <= servings.min}
-            aria-label="-"
-            className="grid h-9 w-9 cursor-pointer place-content-center rounded-lg border-[1.5px] border-ink text-ink hover:bg-accent-100 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-          <span className="min-w-[26px] text-center font-heading text-xl">{count}</span>
-          <button
-            type="button"
-            onClick={() => change(1)}
-            disabled={count >= servings.max}
-            aria-label="+"
-            className="grid h-9 w-9 cursor-pointer place-content-center rounded-lg border-[1.5px] border-ink text-ink hover:bg-accent-100 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.75" strokeLinecap="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </button>
-        </div>
+        <ServingControl count={count} servings={servings} onChange={onCountChange} label={labels.servings} />
       </div>
 
       <ul className="m-0 mt-3 flex list-none flex-col p-0">

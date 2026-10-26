@@ -1,11 +1,12 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
-import IngredientList from '../../../components/IngredientList';
+import RecipePreparation from '../../../components/RecipePreparation';
 import RecipePicture from '../../../components/RecipePicture.astro';
 import CookingSummary from '../../../components/CookingSummary.astro';
 import SpotifyEmbed from '../../../components/SpotifyEmbed.astro';
 import { recipes } from '../../../data/recipes';
+import { stepIllustrations } from '../../../data/step-illustrations';
 import { locales, type Locale, type Recipe } from '../../../data/recipes/types';
 import { ui } from '../../../data/ui';
 import { formatAmount } from '../../../lib/format';
@@ -50,6 +51,21 @@ const ingredientRows = recipe.ingredients.map((ing) => ({
   optional: ing.optional,
   group: ing.group?.[locale],
   name: ing.name[locale],
+}));
+
+const preparationSteps = await Promise.all(recipe.steps.map(async (step, i) => {
+  const source = step.photo
+    ?? (step.useRecipePicture ? recipe.picture : undefined)
+    ?? (step.illustration ? stepIllustrations[step.illustration] : undefined);
+  const image = source ? await getImage({
+    src: source, width: 352, height: 352, widths: [96, 140, 176, 280, 352],
+    fit: 'cover', format: 'webp', quality: 'high',
+  }) : undefined;
+  return {
+    text: step.text[locale], ingredients: step.ingredients,
+    image: image ? { src: image.src, srcSet: image.srcSet.attribute } : undefined,
+    imageAlt: step.photo ? `${t.stepPhoto} ${i + 1}` : '',
+  };
 }));
 
 // schema.org/Recipe enables recipe rich results in search engines.
@@ -112,93 +128,58 @@ const jsonLd = {
       {recipe.spotifyTrackId && <SpotifyEmbed trackId={recipe.spotifyTrackId} label={t.songLabel} />}
     </div>
 
-    <div class="mt-6 grid items-start gap-6 md:grid-cols-2">
-      <div class="min-h-[280px] md:col-start-1 md:row-start-1 md:h-full">
-        <RecipePicture
-          image={recipe.picture}
-          title={tr.title}
-          placeholderText={t.photoPlaceholder}
-          sizes="(min-width: 1180px) 522px, (min-width: 768px) 50vw, 100vw"
-          class={`w-full object-top md:h-full ${recipe.pictureBackground === 'white' ? 'bg-white' : 'mix-blend-darken'}`}
-        />
-      </div>
-      <div class="flex min-w-0 flex-col gap-6 md:col-start-2 md:row-start-1">
-        {recipe.cooking && <CookingSummary cooking={recipe.cooking} locale={locale} />}
-        <IngredientList
-          client:load
-          ingredients={ingredientRows}
-          servings={recipe.servings}
-          labels={{ heading: t.ingredients, servings: t.servings, optional: t.optional, units: t.units }}
-        />
-      </div>
-    </div>
+    <RecipePreparation
+      client:load
+      ingredients={ingredientRows}
+      steps={preparationSteps}
+      servings={recipe.servings}
+      labels={{ ingredients: t.ingredients, servings: t.servings, optional: t.optional, units: t.units,
+        steps: t.steps, step: t.step, forThisStep: t.forThisStep, portion: t.portion, stepPhoto: t.stepPhoto }}
+    >
+      <RecipePicture
+        image={recipe.picture}
+        title={tr.title}
+        placeholderText={t.photoPlaceholder}
+        sizes="(min-width: 1180px) 522px, (min-width: 768px) 50vw, 100vw"
+        class={`w-full object-top md:h-full ${recipe.pictureBackground === 'white' ? 'bg-white' : 'mix-blend-darken'}`}
+      />
+      {recipe.cooking && <CookingSummary slot="cooking" cooking={recipe.cooking} locale={locale} />}
+      <div slot="pairings">
+        {pairedRecipes.length > 0 && (
+          <aside class="mt-8 rounded-lg bg-surface p-6 shadow-elev-sm" aria-labelledby="recipe-pairings">
+            <h2 id="recipe-pairings" class="m-0 mb-3 font-heading text-[26px]">{t.pairsWith}</h2>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              {pairedRecipes.map((pairedRecipe) => (
+                <li>
+                  <a
+                    href={`/${locale}/recipes/${pairedRecipe.translations[locale].slug}`}
+                    class="flex items-center gap-4 text-accent-700 no-underline hover:text-ink"
+                  >
+                    {pairedRecipe.picture && (
+                      <Image
+                        src={pairedRecipe.picture}
+                        alt=""
+                        width={144}
+                        height={144}
+                        widths={[96, 144, 192, 288]}
+                        sizes="(min-width: 640px) 144px, 96px"
+                        format="webp"
+                        quality="high"
+                        class="h-24 w-24 flex-none rounded-lg object-contain mix-blend-darken sm:h-36 sm:w-36"
+                      />
+                    )}
+                    <span class="min-w-0">
+                      <span class="font-heading text-lg underline underline-offset-4">{pairedRecipe.translations[locale].title}</span>
+                      <span class="mt-1 block text-sm text-ink/75">{pairedRecipe.translations[locale].indexSummary}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
 
-    {pairedRecipes.length > 0 && (
-      <aside class="mt-8 rounded-lg bg-surface p-6 shadow-elev-sm" aria-labelledby="recipe-pairings">
-        <h2 id="recipe-pairings" class="m-0 mb-3 font-heading text-[26px]">{t.pairsWith}</h2>
-        <ul class="m-0 flex list-none flex-col gap-3 p-0">
-          {pairedRecipes.map((pairedRecipe) => (
-            <li>
-              <a
-                href={`/${locale}/recipes/${pairedRecipe.translations[locale].slug}`}
-                class="flex items-center gap-4 text-accent-700 no-underline hover:text-ink"
-              >
-                {pairedRecipe.picture && (
-                  <Image
-                    src={pairedRecipe.picture}
-                    alt=""
-                    width={144}
-                    height={144}
-                    widths={[96, 144, 192, 288]}
-                    sizes="(min-width: 640px) 144px, 96px"
-                    format="webp"
-                    quality="high"
-                    class="h-24 w-24 flex-none rounded-lg object-contain mix-blend-darken sm:h-36 sm:w-36"
-                  />
-                )}
-                <span class="min-w-0">
-                  <span class="font-heading text-lg underline underline-offset-4">{pairedRecipe.translations[locale].title}</span>
-                  <span class="mt-1 block text-sm text-ink/75">{pairedRecipe.translations[locale].indexSummary}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )}
-
-    <div class="mt-10">
-      <h2 class="m-0 mb-6 font-heading text-3xl">{t.steps}</h2>
-      <div class="flex flex-col gap-4">
-        {
-          recipe.steps.map((step, i) => (
-            <div
-              class:list={[
-                'grid items-stretch gap-4',
-                step.photo ? 'md:grid-cols-[minmax(0,1fr)_230px]' : '',
-              ]}
-            >
-              <div class="flex items-baseline gap-4 rounded-lg bg-surface px-6 py-4 shadow-elev-sm">
-                <span class="min-w-6 flex-none font-heading text-xl leading-[1.65] text-ink">
-                  {i + 1}
-                </span>
-                <p class="m-0 text-[15.5px] leading-[1.65]">{step.text[locale]}</p>
-              </div>
-              {
-                step.photo && (
-                  <RecipePicture
-                    image={step.photo}
-                    title={`${t.stepPhoto} ${i + 1}`}
-                    placeholderText={t.stepPhoto}
-                    sizes="(min-width: 768px) 230px, 100vw"
-                    class="h-full min-h-[130px] w-full"
-                  />
-                )
-              }
-            </div>
-          ))
-        }
       </div>
-    </div>
+    </RecipePreparation>
   </div>
 </Layout>
