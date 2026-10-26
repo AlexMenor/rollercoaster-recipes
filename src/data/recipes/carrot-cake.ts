@@ -97,6 +97,8 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      illustration: 'linedCakeTin',
+      ingredients: [],
       text: {
         en: 'Heat the oven to 180°C using conventional top and bottom heat. Line a cake tin with baking paper.',
         tr: 'Fırını alt-üst ayarda 180°C’ye ısıtın. Bir kek kalıbını pişirme kağıdıyla kaplayın.',
@@ -104,6 +106,8 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'cakeWetMixture',
+      ingredients: [{ ingredient: 0 }, { ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }, { ingredient: 4 }],
       text: {
         en: 'Beat the eggs with the sugar and vanilla sugar. Add the olive oil and milk, then mix again.',
         tr: 'Yumurtaları şeker ve vanilin şekeriyle çırpın. Zeytinyağını ve sütü ekleyip tekrar karıştırın.',
@@ -111,13 +115,26 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'plainCakeBatter',
+      ingredients: [{ ingredient: 5 }, { ingredient: 6 }, { ingredient: 7 }],
       text: {
-        en: 'In a separate bowl, combine the flour, baking powder, and cinnamon. Add the dry mixture to the wet mixture and stir just until combined. Fold in the grated carrots and most of the walnuts, reserving a small amount if you plan to add the optional frosting and topping.',
-        tr: 'Ayrı bir kapta unu, kabartma tozunu ve tarçını karıştırın. Kuru karışımı sıvı karışıma ekleyip yalnızca birleşene kadar karıştırın. Rendelenmiş havuçları ve cevizin büyük kısmını katın. İsteğe bağlı krema ve üst süslemeyi yapacaksanız az miktarda ceviz ayırın.',
-        es: 'En otro bol, mezcla la harina, la levadura química y la canela. Añade los ingredientes secos a la mezcla líquida y remueve solo hasta integrar. Incorpora la zanahoria rallada y la mayor parte de las nueces, reservando una pequeña cantidad si vas a añadir la cobertura opcional.',
+        en: 'In a separate bowl, combine the flour, baking powder, and cinnamon. Add the dry mixture to the wet mixture and stir just until combined.',
+        tr: 'Ayrı bir kapta unu, kabartma tozunu ve tarçını karıştırın. Kuru karışımı sıvı karışıma ekleyip yalnızca birleşene kadar karıştırın.',
+        es: 'En otro bol, mezcla la harina, la levadura química y la canela. Añade los ingredientes secos a la mezcla líquida y remueve solo hasta integrar.',
       },
     },
     {
+      illustration: 'carrotWalnutBatter',
+      ingredients: [{ ingredient: 8 }, { ingredient: 9, portion: 'divided' }],
+      text: {
+        en: 'Fold in the grated carrots and most of the walnuts. Reserve a small amount of walnuts if you plan to add the optional frosting and topping.',
+        tr: 'Rendelenmiş havuçları ve cevizin büyük kısmını hamura katın. İsteğe bağlı krema ve üst süslemeyi yapacaksanız az miktarda ceviz ayırın.',
+        es: 'Incorpora la zanahoria rallada y la mayor parte de las nueces. Reserva una pequeña cantidad de nueces si vas a añadir la cobertura opcional.',
+      },
+    },
+    {
+      illustration: 'filledCakeTin',
+      ingredients: [],
       text: {
         en: 'Pour the batter into the lined tin. Bake for 30-40 minutes at 180°C, then remove from the oven.',
         tr: 'Hamuru kağıt kaplı kalıba dökün. 180°C’de 30-40 dakika pişirin, ardından fırından çıkarın.',
@@ -125,6 +142,8 @@ const recipe: Recipe = {
       },
     },
     {
+      illustration: 'coolingCarrotCake',
+      ingredients: [],
       text: {
         en: 'Let the cake cool completely. Serve it as it is, or add the optional frosting once cool.',
         tr: 'Keki tamamen soğumaya bırakın. Sade olarak servis edin veya soğuduktan sonra isteğe bağlı kremayı ekleyin.',
@@ -132,6 +151,8 @@ const recipe: Recipe = {
       },
     },
     {
+      useRecipePicture: true,
+      ingredients: [{ ingredient: 10 }, { ingredient: 11 }, { ingredient: 12 }, { ingredient: 9, portion: 'reserved' }],
       text: {
         en: 'Optional frosting: mix the cream cheese with the sugar and vanilla sugar until smooth. If possible, refrigerate it briefly, then spread it over the cooled cake. Crack the reserved walnuts into small irregular pieces and scatter them over the frosting.',
         tr: 'İsteğe bağlı krema için labne veya krem peyniri şeker ve vanilin şekeriyle pürüzsüz olana kadar karıştırın. Mümkünse kısa bir süre buzdolabında bekletin, ardından soğuyan kekin üzerine sürün. Ayırdığınız cevizleri küçük, düzensiz parçalara kırıp kremanın üzerine serpiştirin.',

@@ -21,7 +21,7 @@ export interface Ingredient {
   name: Localized<string>;
 }
 
-export type StepIllustration = 'chop' | 'mix' | 'pan' | 'pot' | 'bake' | 'rest' | 'blend' | 'serve' | 'rinse' | 'meltButter' | 'addWater' | 'coveredPot';
+export type StepIllustration = 'chop' | 'mix' | 'pan' | 'pot' | 'bake' | 'rest' | 'blend' | 'serve' | 'rinse' | 'meltButter' | 'addWater' | 'coveredPot' | 'linedCakeTin' | 'cakeWetMixture' | 'plainCakeBatter' | 'carrotWalnutBatter' | 'filledCakeTin' | 'coolingCarrotCake';
 
 export interface StepIngredient {
   /** Index in the recipe's ingredient list, shared by every locale. */
