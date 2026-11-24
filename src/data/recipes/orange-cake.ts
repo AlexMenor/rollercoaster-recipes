@@ -16,41 +16,49 @@ const recipe: Recipe = {
   spotifyTrackId: '3uMchOcS72aMomLzYbUSZI',
   ingredients: [
     {
+      ingredientId: 'sugar',
       amount: 120,
       unit: 'g',
       name: { en: 'sugar', tr: 'şeker', es: 'azúcar' },
     },
     {
+      ingredientId: 'orange',
       amount: 1,
       unit: 'pcs',
       name: { en: 'orange, peel and flesh', tr: 'kabuğu ve içiyle portakal', es: 'naranja, piel y pulpa' },
     },
     {
+      ingredientId: 'egg',
       amount: 3,
       unit: 'pcs',
       name: { en: 'eggs', tr: 'yumurta', es: 'huevos' },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 100,
       unit: 'g',
       name: { en: 'olive oil', tr: 'zeytinyağı', es: 'aceite de oliva' },
     },
     {
+      ingredientId: 'yogurt',
       amount: 1,
       unit: 'pcs',
       name: { en: 'yogurt', tr: 'yoğurt', es: 'yogur' },
     },
     {
+      ingredientId: 'flour',
       amount: 250,
       unit: 'g',
       name: { en: 'cake flour', tr: 'kek unu', es: 'harina de repostería' },
     },
     {
+      ingredientId: 'baking-powder',
       amount: 1,
       unit: 'pcs',
       name: { en: 'packet baking powder', tr: 'paket kabartma tozu', es: 'sobre de levadura química' },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'pinch',
       name: { en: 'salt', tr: 'tuz', es: 'sal' },

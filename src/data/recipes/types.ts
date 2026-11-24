@@ -1,3 +1,5 @@
+import type { IngredientId } from '../ingredients';
+
 export type Locale = 'en' | 'tr' | 'es';
 
 export const locales: Locale[] = ['en', 'tr', 'es'];
@@ -9,6 +11,8 @@ export type Localized<T> = Record<Locale, T>;
 export type Unit = 'g' | 'kg' | 'ml' | 'l' | 'tsp' | 'dsp' | 'tbsp' | 'cup' | 'pcs' | 'pinch';
 
 export interface Ingredient {
+  /** Shared visual identity, reused across recipes, preparations, and locales. */
+  ingredientId: IngredientId;
   /** Base amount for `servings.default`; omit for unmeasured ingredients such as toppings. */
   amount?: number;
   /** Optional upper end of a quantity range, also for `servings.default`. */

@@ -17,31 +17,34 @@ interface Props {
   ingredients: IngredientRow[];
   steps: PreparationStep[];
   servings: { default: number; min: number; max: number };
-  labels: Pick<UiStrings, 'ingredients' | 'servings' | 'optional' | 'units' | 'steps' | 'step' | 'forThisStep' | 'portion' | 'stepPhoto'>;
+  labels: Pick<UiStrings, 'ingredients' | 'servings' | 'optional' | 'decreaseServings' | 'increaseServings' | 'units' | 'steps' | 'step' | 'forThisStep' | 'portion' | 'stepPhoto'>;
   children?: ReactNode;
   cooking?: ReactNode;
   pairings?: ReactNode;
+  song?: ReactNode;
 }
 
-export default function RecipePreparation({ ingredients, steps, servings, labels, children, cooking, pairings }: Props) {
+export default function RecipePreparation({ ingredients, steps, servings, labels, children, cooking, pairings, song }: Props) {
   const [count, setCount] = useState(servings.default);
   const scale = count / servings.default;
   const changeCount = (next: number) => setCount(Math.max(servings.min, Math.min(servings.max, next)));
   return (
     <>
-      <div className="mt-6 grid items-start gap-6 md:grid-cols-2">
-        <div className="min-h-[280px] md:col-start-1 md:row-start-1 md:h-full">{children}</div>
-        <div className="flex min-w-0 flex-col gap-6 md:col-start-2 md:row-start-1">
+      <div className="recipe-body">
+        <div className="recipe-photo">{children}</div>
+        <div className="recipe-ingredients">
           {cooking}
           <IngredientList ingredients={ingredients} servings={servings} count={count} onCountChange={changeCount}
-            labels={{ heading: labels.ingredients, servings: labels.servings, optional: labels.optional, units: labels.units }} />
+            labels={{ heading: labels.ingredients, servings: labels.servings, optional: labels.optional, decrease: labels.decreaseServings, increase: labels.increaseServings, units: labels.units }} />
         </div>
+        {song && <div className="recipe-song">{song}</div>}
       </div>
       {pairings}
-      <section className="mt-10" aria-labelledby="preparation-heading">
+      <section id="steps" className="preparation" aria-labelledby="preparation-heading">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <h2 id="preparation-heading" className="m-0 font-heading text-3xl">{labels.steps}</h2>
-          <ServingControl count={count} servings={servings} onChange={changeCount} label={labels.servings} />
+          <ServingControl count={count} servings={servings} onChange={changeCount} label={labels.servings}
+            decreaseLabel={labels.decreaseServings} increaseLabel={labels.increaseServings} />
         </div>
         <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {steps.map((step, i) => (

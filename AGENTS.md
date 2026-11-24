@@ -25,6 +25,14 @@ Do not use em dashes or en dashes. Use commas, parentheses, colons, or regular h
 - When generating or editing a food illustration, preserve the existing composition unless the request says otherwise. Inspect the generated result before replacing the shared source asset.
 - Keep recipe thumbnails stylistically consistent: square, strict orthographic overhead food illustrations in a handmade gouache-and-crayon style, with visible paper grain and warm cream backgrounds. Center the circular bowl or plate at a consistent scale, with its outer edge around 84% of the canvas and roughly 8% clear margin on every side. Choose a different ceramic color for each recipe that complements or contrasts well with the food, and carry that palette into the sparse decorative brush marks. Review the existing recipe gallery before choosing a color so the collection does not default to navy or become visually repetitive. Use bright, appetizing colors, no text, no logos, and no photorealism.
 
+## Ingredient icons
+
+- Every recipe ingredient must set `ingredientId` to an existing key in `src/data/ingredients.ts`. Check that catalog before generating artwork.
+- Reuse the same identity for an ingredient across recipes, languages, amounts, and preparations. For example, whole, grated, and chopped carrot all use `carrot`; lemon juice and zest both use `lemon`.
+- Keep one transparent source illustration per ingredient in `src/assets/ingredients/<ingredient-id>.png`. Add a new source and catalog entry only when that ingredient has no existing icon.
+- Match the existing ingredient set: colorful handmade gouache and colored pencil, clear silhouettes, no text, centered on a transparent square canvas. Inspect new artwork beside existing icons before saving.
+- Optimize icons with Astro `getImage` on the server and pass only the resulting URLs to the ingredient list. Preserve 2x resolution, decorative empty alt text, and localized ingredient labels and adjustable amounts.
+
 ## Recipe localization
 
 - When changing a recipe's ingredients, steps, title, summaries, or garnish details, update the English, Turkish, and Spanish versions together so their content remains equivalent.

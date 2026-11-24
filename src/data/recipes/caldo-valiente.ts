@@ -12,16 +12,19 @@ const recipe: Recipe = {
   spotifyTrackId: '0nVW7L8830OeBOkj2W2u0J',
   ingredients: [
     {
+      ingredientId: 'tomato',
       amount: 1,
       unit: 'pcs',
       name: { en: 'ripe tomato', tr: 'olgun domates', es: 'tomate maduro' },
     },
     {
+      ingredientId: 'potato',
       amount: 1,
       unit: 'pcs',
       name: { en: 'small potato', tr: 'küçük patates', es: 'patata pequeña' },
     },
     {
+      ingredientId: 'chili',
       amount: 1,
       unit: 'pcs',
       name: {
@@ -31,42 +34,50 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'garlic',
       amount: 2,
       unit: 'pcs',
       name: { en: 'unpeeled garlic cloves', tr: 'kabuklu sarımsak dişi', es: 'dientes de ajo sin pelar' },
     },
     {
+      ingredientId: 'onion',
       amount: 0.5,
       unit: 'pcs',
       name: { en: 'onion', tr: 'soğan', es: 'cebolla' },
     },
     {
+      ingredientId: 'bay-leaf',
       amount: 2,
       unit: 'pcs',
       name: { en: 'bay leaves', tr: 'defne yaprağı', es: 'hojas de laurel' },
     },
     {
+      ingredientId: 'paprika',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'sweet smoked paprika', tr: 'tatlı füme toz kırmızı biber', es: 'pimentón dulce ahumado' },
     },
     {
+      ingredientId: 'cumin',
       amount: 1,
       unit: 'tsp',
       optional: true,
       name: { en: 'cumin', tr: 'kimyon', es: 'comino' },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 50,
       unit: 'ml',
       name: { en: 'olive oil', tr: 'zeytinyağı', es: 'aceite de oliva' },
     },
     {
+      ingredientId: 'water',
       amount: 1.2,
       unit: 'l',
       name: { en: 'water', tr: 'su', es: 'agua' },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'pinch',
       name: { en: 'salt, to taste', tr: 'damak tadına göre tuz', es: 'sal, al gusto' },

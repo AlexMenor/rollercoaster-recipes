@@ -14,6 +14,7 @@ const recipe: Recipe = {
   pairsWith: ['turkish-pilav'],
   ingredients: [
     {
+      ingredientId: 'beef',
       amount: 1200,
       unit: 'g',
       name: {
@@ -23,6 +24,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'onion',
       amount: 2,
       unit: 'pcs',
       name: {
@@ -32,16 +34,19 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'garlic',
       amount: 3,
       unit: 'pcs',
       name: { en: 'garlic cloves', tr: 'diş sarımsak', es: 'dientes de ajo' },
     },
     {
+      ingredientId: 'egg',
       amount: 1,
       unit: 'pcs',
       name: { en: 'large egg', tr: 'büyük yumurta', es: 'huevo grande' },
     },
     {
+      ingredientId: 'bread',
       amount: 3,
       unit: 'pcs',
       name: {
@@ -51,11 +56,13 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'parsley',
       amount: 40,
       unit: 'g',
       name: { en: 'flat-leaf parsley', tr: 'düz yapraklı maydanoz', es: 'perejil de hoja plana' },
     },
     {
+      ingredientId: 'salt',
       amount: 12,
       unit: 'g',
       name: {
@@ -65,21 +72,25 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'cumin',
       amount: 2,
       unit: 'dsp',
       name: { en: 'ground cumin', tr: 'kimyon', es: 'comino molido' },
     },
     {
+      ingredientId: 'black-pepper',
       amount: 1,
       unit: 'dsp',
       name: { en: 'ground black pepper', tr: 'karabiber', es: 'pimienta negra molida' },
     },
     {
+      ingredientId: 'paprika',
       amount: 1.5,
       unit: 'dsp',
       name: { en: 'sweet paprika', tr: 'tatlı toz kırmızı biber', es: 'pimentón dulce' },
     },
     {
+      ingredientId: 'chili',
       amount: 0.5,
       unit: 'tsp',
       optional: true,

@@ -7,6 +7,7 @@ import CookingSummary from '../../../components/CookingSummary.astro';
 import SpotifyEmbed from '../../../components/SpotifyEmbed.astro';
 import { recipes } from '../../../data/recipes';
 import { stepIllustrations } from '../../../data/step-illustrations';
+import { ingredientIcons } from '../../../data/ingredients';
 import { locales, type Locale, type Recipe } from '../../../data/recipes/types';
 import { ui } from '../../../data/ui';
 import { formatAmount } from '../../../lib/format';
@@ -44,7 +45,22 @@ const slugs = Object.fromEntries(
   locales.map((l) => [l, recipe.translations[l].slug]),
 ) as Record<Locale, string>;
 
+// Optimize each shared ingredient once per page, including Retina resolution.
+const iconUrls = new Map(await Promise.all(
+  [...new Set(recipe.ingredients.map((ing) => ing.ingredientId))].map(async (id) => {
+    const image = await getImage({
+      src: ingredientIcons[id],
+      width: 104,
+      height: 104,
+      format: 'webp',
+      quality: 'high',
+    });
+    return [id, image.src] as const;
+  }),
+));
+
 const ingredientRows = recipe.ingredients.map((ing) => ({
+  icon: iconUrls.get(ing.ingredientId)!,
   amount: ing.amount,
   amountMax: ing.amountMax,
   unit: ing.unit,
@@ -101,49 +117,42 @@ const jsonLd = {
   slugs={slugs}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <div class="mt-4">
-    <a
-      href={`/${locale}`}
-      class="no-print mb-3 inline-flex items-center gap-2 font-heading text-sm text-accent-700 no-underline hover:underline"
-    >
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
+  <article class="recipe-detail">
+    <a href={`/${locale}`} class="back-link no-print">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
       {t.back}
     </a>
-
-    <div class="grid items-start gap-6 py-6 md:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]">
-      <div>
-        <h1 class="m-0 mb-2 text-[clamp(34px,4.5vw,52px)] leading-[1.05]">{tr.title}</h1>
-        <p class="m-0 mb-4 max-w-[64ch] text-ink/75">{tr.summary}</p>
-        <div class="flex flex-wrap gap-2">
-          {recipe.origin && <span class="pill bg-accent-2 text-ink">{recipe.origin[locale]}</span>}
-          <span class="pill border-[1.5px] border-ink text-ink">{t.prep}: {recipe.prepTime} {t.minutes}</span>
-          <span class="pill border-[1.5px] border-ink/55 text-ink">
-            {t.total}: {recipe.totalTime} {t.minutes}
-          </span>
-        </div>
+    <header class="recipe-intro">
+      <h1>{tr.title}</h1>
+      <p>{tr.summary}</p>
+      <div class="recipe-facts">
+        {recipe.origin && <span class="pill bg-accent-2-100 text-accent-2-800">{recipe.origin[locale]}</span>}
+        <span>{t.prep}: <strong>{recipe.prepTime} {t.minutes}</strong></span>
+        <span>{t.total}: <strong>{recipe.totalTime} {t.minutes}</strong></span>
       </div>
-      {recipe.spotifyTrackId && <SpotifyEmbed trackId={recipe.spotifyTrackId} label={t.songLabel} />}
-    </div>
+      <nav class="recipe-jumps no-print" aria-label={tr.title}>
+        <a href="#ingredients">{t.ingredients}<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14m-5-5 5 5 5-5" /></svg></a>
+        <a href="#steps">{t.steps}<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14m-5-5 5 5 5-5" /></svg></a>
+      </nav>
+    </header>
 
     <RecipePreparation
       client:load
       ingredients={ingredientRows}
       steps={preparationSteps}
       servings={recipe.servings}
-      labels={{ ingredients: t.ingredients, servings: t.servings, optional: t.optional, units: t.units,
+      labels={{ ingredients: t.ingredients, servings: t.servings, optional: t.optional, decreaseServings: t.decreaseServings, increaseServings: t.increaseServings, units: t.units,
         steps: t.steps, step: t.step, forThisStep: t.forThisStep, portion: t.portion, stepPhoto: t.stepPhoto }}
     >
       <RecipePicture
         image={recipe.picture}
         title={tr.title}
         placeholderText={t.photoPlaceholder}
-        sizes="(min-width: 1180px) 522px, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1180px) 522px, (min-width: 768px) 46vw, calc(100vw - 40px)"
         class={`w-full object-top md:h-full ${recipe.pictureBackground === 'white' ? 'bg-white' : 'mix-blend-darken'}`}
       />
       {recipe.cooking && <CookingSummary slot="cooking" cooking={recipe.cooking} locale={locale} />}
+      {recipe.spotifyTrackId && <SpotifyEmbed slot="song" trackId={recipe.spotifyTrackId} label={t.songLabel} />}
       <div slot="pairings">
         {pairedRecipes.length > 0 && (
           <aside class="mt-8 rounded-lg bg-surface p-6 shadow-elev-sm" aria-labelledby="recipe-pairings">
@@ -181,5 +190,6 @@ const jsonLd = {
 
       </div>
     </RecipePreparation>
-  </div>
+  </article>
+
 </Layout>

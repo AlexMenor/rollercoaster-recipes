@@ -2,6 +2,11 @@ import type { Locale, Unit } from './recipes/types';
 
 export interface UiStrings {
   language: string;
+  skipToContent: string;
+  clearSearch: string;
+  decreaseServings: string;
+  increaseServings: string;
+  brandImageAlt: string;
   recipes: string;
   tagline: string;
   searchPlaceholder: string;
@@ -37,6 +42,11 @@ export interface UiStrings {
 export const ui: Record<Locale, UiStrings> = {
   en: {
     language: 'Language',
+    skipToContent: 'Skip to content',
+    clearSearch: 'Clear search',
+    decreaseServings: 'Decrease servings',
+    increaseServings: 'Increase servings',
+    brandImageAlt: 'Two cats riding a rollercoaster',
     recipes: 'Recipes',
     tagline:
       'Recipes with ups, downs, and a soundtrack. Every dish comes with its own song. Press play and cook along.',
@@ -81,6 +91,11 @@ export const ui: Record<Locale, UiStrings> = {
   },
   tr: {
     language: 'Dil',
+    skipToContent: 'İçeriğe geç',
+    clearSearch: 'Aramayı temizle',
+    decreaseServings: 'Porsiyonu azalt',
+    increaseServings: 'Porsiyonu artır',
+    brandImageAlt: 'Lunapark trenine binen iki kedi',
     recipes: 'Tarifler',
     tagline:
       'İnişli çıkışlı, müzikli tarifler. Her yemeğin kendi şarkısı var. Çal ve pişirmeye başla.',
@@ -125,6 +140,11 @@ export const ui: Record<Locale, UiStrings> = {
   },
   es: {
     language: 'Idioma',
+    skipToContent: 'Saltar al contenido',
+    clearSearch: 'Borrar búsqueda',
+    decreaseServings: 'Reducir raciones',
+    increaseServings: 'Aumentar raciones',
+    brandImageAlt: 'Dos gatos en una montaña rusa',
     recipes: 'Recetas',
     tagline:
       'Recetas con subidas, bajadas y banda sonora. Cada plato tiene su propia canción. Dale al play y cocina.',

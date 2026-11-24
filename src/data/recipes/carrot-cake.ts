@@ -21,52 +21,62 @@ const recipe: Recipe = {
   spotifyTrackId: '5bGMMNxjvlledmzq9dItvf',
   ingredients: [
     {
+      ingredientId: 'egg',
       amount: 2,
       unit: 'pcs',
       group: { en: 'For the cake', tr: 'Kek için', es: 'Para el bizcocho' },
       name: { en: 'eggs', tr: 'yumurta', es: 'huevos' },
     },
     {
+      ingredientId: 'sugar',
       amount: 150,
       unit: 'g',
       name: { en: 'sugar', tr: 'şeker', es: 'azúcar' },
     },
     {
+      ingredientId: 'vanilla-sugar',
       amount: 1,
       unit: 'pcs',
       name: { en: 'packet vanilla sugar', tr: 'paket vanilin şekeri', es: 'sobre de azúcar vainillado' },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 110,
       unit: 'ml',
       name: { en: 'olive oil', tr: 'zeytinyağı', es: 'aceite de oliva' },
     },
     {
+      ingredientId: 'milk',
       amount: 90,
       unit: 'ml',
       name: { en: 'milk', tr: 'süt', es: 'leche' },
     },
     {
+      ingredientId: 'flour',
       amount: 200,
       unit: 'g',
       name: { en: 'plain flour', tr: 'un', es: 'harina de trigo' },
     },
     {
+      ingredientId: 'baking-powder',
       amount: 2,
       unit: 'tsp',
       name: { en: 'baking powder', tr: 'kabartma tozu', es: 'levadura química' },
     },
     {
+      ingredientId: 'cinnamon',
       amount: 1,
       unit: 'tsp',
       name: { en: 'ground cinnamon', tr: 'toz tarçın', es: 'canela molida' },
     },
     {
+      ingredientId: 'carrot',
       amount: 200,
       unit: 'g',
       name: { en: 'carrots, grated', tr: 'rendelenmiş havuç', es: 'zanahoria rallada' },
     },
     {
+      ingredientId: 'walnut',
       amount: 60,
       unit: 'g',
       name: {
@@ -76,6 +86,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'cream-cheese',
       amount: 200,
       unit: 'g',
       group: { en: 'For the frosting', tr: 'Krema için', es: 'Para la cobertura' },
@@ -83,12 +94,14 @@ const recipe: Recipe = {
       optional: true,
     },
     {
+      ingredientId: 'sugar',
       amount: 50,
       unit: 'g',
       name: { en: 'sugar', tr: 'şeker', es: 'azúcar' },
       optional: true,
     },
     {
+      ingredientId: 'vanilla-sugar',
       amount: 1,
       unit: 'tsp',
       name: { en: 'vanilla sugar', tr: 'vanilin şekeri', es: 'azúcar vainillado' },

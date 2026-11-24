@@ -11,16 +11,19 @@ const recipe: Recipe = {
   spotifyTrackId: '4WamB3ZYdJerpmAEiCIRDc',
   ingredients: [
     {
+      ingredientId: 'flour',
       amount: 190,
       unit: 'g',
       name: { en: 'flour', tr: 'un', es: 'harina de trigo' },
     },
     {
+      ingredientId: 'baking-powder',
       amount: 1.5,
       unit: 'tsp',
       name: { en: 'baking powder', tr: 'kabartma tozu', es: 'levadura química' },
     },
     {
+      ingredientId: 'baking-soda',
       amount: 0.5,
       unit: 'tsp',
       name: {
@@ -30,26 +33,31 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'sugar',
       amount: 2.5,
       unit: 'tbsp',
       name: { en: 'sugar', tr: 'şeker', es: 'azúcar' },
     },
     {
+      ingredientId: 'salt',
       amount: 0.5,
       unit: 'tsp',
       name: { en: 'salt', tr: 'tuz', es: 'sal' },
     },
     {
+      ingredientId: 'buttermilk',
       amount: 300,
       unit: 'ml',
       name: { en: 'buttermilk', tr: 'buttermilk', es: 'buttermilk (suero de mantequilla)' },
     },
     {
+      ingredientId: 'egg',
       amount: 2,
       unit: 'pcs',
       name: { en: 'small eggs', tr: 'küçük yumurta', es: 'huevos pequeños' },
     },
     {
+      ingredientId: 'butter',
       amount: 3,
       unit: 'tbsp',
       name: {
@@ -59,16 +67,19 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'vanilla-extract',
       amount: 1,
       unit: 'tsp',
       name: { en: 'vanilla extract', tr: 'vanilya özütü', es: 'extracto de vainilla' },
     },
     {
+      ingredientId: 'maple-syrup',
       unit: 'pcs',
       group: { en: 'To serve', tr: 'Servis için', es: 'Para servir' },
       name: { en: 'maple syrup, to taste', tr: 'damak tadına göre akçaağaç şurubu', es: 'sirope de arce, al gusto' },
     },
     {
+      ingredientId: 'butter',
       unit: 'pcs',
       optional: true,
       name: { en: 'a small pat of butter for the top', tr: 'üzeri için küçük bir parça tereyağı', es: 'un trocito de mantequilla para poner encima' },

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 export interface RecipeCardData {
   href: string;
@@ -18,12 +18,14 @@ interface Props {
   prep: string;
   total: string;
   recipeHeading: string;
+  clearSearch: string;
+  locale: string;
 }
 
 /** Substring match scores 2, subsequence (fuzzy) match scores 1, otherwise 0. */
-function matchScore(text: string, q: string): number {
-  const t = (text || '').toLowerCase();
-  const query = (q || '').trim().toLowerCase();
+function matchScore(text: string, q: string, locale: string): number {
+  const t = (text || '').toLocaleLowerCase(locale);
+  const query = (q || '').trim().toLocaleLowerCase(locale);
   if (!query) return 1;
   if (t.includes(query)) return 2;
   let ti = 0;
@@ -35,96 +37,77 @@ function matchScore(text: string, q: string): number {
   return 1;
 }
 
-export default function RecipeSearch({ cards, searchPlaceholder, noResults, minutes, prep, total, recipeHeading }: Props) {
+export default function RecipeSearch({ cards, searchPlaceholder, noResults, minutes, prep, total, recipeHeading, clearSearch, locale }: Props) {
   const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const clear = () => { setQuery(''); inputRef.current?.focus(); };
 
   const results = useMemo(() => {
     return cards
       .map((card) => ({
         card,
-        score: Math.max(matchScore(card.title, query), matchScore(card.summary, query)),
+        score: Math.max(matchScore(card.title, query, locale), matchScore(card.summary, query, locale)),
       }))
       .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score || a.card.title.localeCompare(b.card.title))
+      .sort((a, b) => b.score - a.score || a.card.title.localeCompare(b.card.title, locale))
       .map((x) => x.card);
-  }, [cards, query]);
+  }, [cards, query, locale]);
 
   return (
-    <div>
-      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-end gap-4">
-        <h2 className="m-0 font-heading text-xl text-ink">{recipeHeading}</h2>
-        <div className="relative w-full">
-          <span className="absolute left-4 top-1/2 flex -translate-y-1/2 text-accent-700">
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
+    <section id="recipes" className="recipe-collection" aria-labelledby="recipes-heading">
+      <div className="collection-toolbar">
+        <h2 id="recipes-heading">{recipeHeading} <span className="recipe-count" role="status">({results.length})</span></h2>
+        <div className="recipe-search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
+          </svg>
           <input
-            type="text"
+            ref={inputRef}
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') clear(); }}
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
-            className="w-full rounded-lg border-[1.5px] border-ink bg-surface py-2 pl-10 pr-3 text-sm"
+            aria-controls="recipe-results"
           />
+          {query && <button type="button" onClick={clear} aria-label={clearSearch}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+          </button>}
         </div>
       </div>
-
-      {results.length === 0 ? (
-        <p className="py-14 text-center opacity-70">{noResults}</p>
-      ) : (
-        <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-4">
-          {results.map((card) => (
-            <a
-              key={card.href}
-              href={card.href}
-              className="flex items-stretch gap-4 rounded-lg bg-surface p-4 text-ink no-underline"
-            >
-              {card.image ? (
-                <img
-                  src={card.image.src}
-                  alt=""
-                  width={card.image.width}
-                  height={card.image.height}
-                  loading="lazy"
-                  className="h-[170px] w-[150px] flex-none rounded-lg object-cover"
-                />
-              ) : (
-                <div className="grid h-[170px] w-[150px] flex-none place-content-center rounded-lg bg-accent-2-100 p-3 text-center">
-                  <span className="font-heading text-base text-ink/40">{card.title}</span>
+      <div id="recipe-results">
+        {results.length === 0 ? (
+          <div className="search-empty">
+            <p>{noResults}</p>
+            <button type="button" onClick={clear}>{clearSearch}</button>
+          </div>
+        ) : (
+          <div className="recipe-grid">
+            {results.map((card) => (
+              <a key={card.href} href={card.href} className="recipe-card">
+                <div className="card-picture">
+                  {card.image ? (
+                    <img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" />
+                  ) : <span className="font-heading">{card.title}</span>}
                 </div>
-              )}
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <h3 className="m-0 font-heading text-2xl leading-[1.1]">{card.title}</h3>
-                <p className="m-0 text-sm text-ink/75">{card.summary}</p>
-                <div className="mt-auto flex flex-wrap items-center gap-2">
-                  {card.origin && (
-                    <span className="rounded-lg bg-accent-2 px-3 py-1 text-[11.5px] font-semibold text-ink">
-                      {card.origin}
+                <div className="card-copy">
+                  <h3>{card.title}</h3>
+                  <p>{card.summary}</p>
+                  <div className="card-meta">
+                    {card.origin && <span className="card-origin">{card.origin}</span>}
+                    <span>{prep}: {card.prepTime} {minutes}</span>
+                    <span>
+                      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.5 1.5" /></svg>
+                      {total}: {card.totalTime} {minutes}
                     </span>
-                  )}
-                  <span className="rounded-lg border-[1.5px] border-ink px-3 py-1 text-[11.5px] font-semibold text-ink">
-                    {prep}: {card.prepTime} {minutes}
-                  </span>
-                  <span className="rounded-lg border-[1.5px] border-ink px-3 py-1 text-[11.5px] font-semibold text-ink">
-                    {total}: {card.totalTime} {minutes}
-                  </span>
+                  </div>
                 </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      )}
-    </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

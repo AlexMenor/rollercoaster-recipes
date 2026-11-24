@@ -17,6 +17,7 @@ const recipe: Recipe = {
   spotifyTrackId: '1xfLMIPxxnRrAUkJKZxPD6',
   ingredients: [
     {
+      ingredientId: 'eggplant',
       amount: 3,
       unit: 'pcs',
       name: {
@@ -26,6 +27,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'yogurt',
       amount: 400,
       unit: 'g',
       name: {
@@ -35,16 +37,19 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'garlic',
       amount: 2,
       unit: 'pcs',
       name: { en: 'garlic cloves', tr: 'diş sarımsak', es: 'dientes de ajo' },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'tsp',
       name: { en: 'salt', tr: 'tuz', es: 'sal' },
     },
     {
+      ingredientId: 'pomegranate',
       amount: 0.5,
       unit: 'pcs',
       optional: true,

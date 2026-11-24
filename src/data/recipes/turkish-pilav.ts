@@ -12,26 +12,31 @@ const recipe: Recipe = {
   spotifyTrackId: '5EkbLi5GqMfO9ei6hJi4K7',
   ingredients: [
     {
+      ingredientId: 'rice',
       amount: 1,
       unit: 'cup',
       name: { en: 'rice', tr: 'pirinç', es: 'arroz' },
     },
     {
+      ingredientId: 'water',
       amount: 1.25,
       unit: 'cup',
       name: { en: 'hot water', tr: 'sıcak su', es: 'agua caliente' },
     },
     {
+      ingredientId: 'butter',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'butter', tr: 'tereyağı', es: 'mantequilla' },
     },
     {
+      ingredientId: 'vegetable-oil',
       amount: 1,
       unit: 'dsp',
       name: { en: 'vegetable oil', tr: 'sıvı yağ', es: 'aceite vegetal' },
     },
     {
+      ingredientId: 'salt',
       amount: 0.5,
       amountMax: 0.75,
       unit: 'tsp',

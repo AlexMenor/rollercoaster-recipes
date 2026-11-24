@@ -22,6 +22,7 @@ const recipe: Recipe = {
   spotifyTrackId: '2fXKyAyPrEa24c6PJyqznF',
   ingredients: [
     {
+      ingredientId: 'eggplant',
       amount: 2,
       unit: 'pcs',
       name: {
@@ -31,45 +32,54 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'tomato',
       amount: 800,
       unit: 'g',
       name: { en: 'crushed tomatoes', tr: 'ezilmiş domates', es: 'tomate triturado' },
     },
     {
+      ingredientId: 'garlic',
       amount: 4,
       unit: 'pcs',
       name: { en: 'garlic cloves', tr: 'diş sarımsak', es: 'dientes de ajo' },
     },
     {
+      ingredientId: 'oregano',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'dried oregano, level spoonful', tr: 'kuru kekik, silme kaşık', es: 'orégano, cucharada rasa' },
     },
     {
+      ingredientId: 'honey',
       amount: 1,
       unit: 'tsp',
       name: { en: 'honey', tr: 'bal', es: 'miel' },
     },
     {
+      ingredientId: 'vinegar',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'vinegar', tr: 'sirke', es: 'vinagre' },
     },
     {
+      ingredientId: 'parsley',
       unit: 'pcs',
       optional: true,
       name: { en: 'chopped parsley, to taste', tr: 'damak tadına göre kıyılmış maydanoz', es: 'perejil picado, al gusto' },
     },
     {
+      ingredientId: 'egg',
       unit: 'pcs',
       optional: true,
       name: { en: 'eggs, as desired', tr: 'isteğe göre yumurta', es: 'huevos, al gusto' },
     },
     {
+      ingredientId: 'olive-oil',
       unit: 'pcs',
       name: { en: 'extra virgin olive oil, as needed', tr: 'gerektiği kadar sızma zeytinyağı', es: 'aceite de oliva virgen extra, cantidad necesaria' },
     },
     {
+      ingredientId: 'salt',
       unit: 'pcs',
       name: { en: 'salt, to taste', tr: 'damak tadına göre tuz', es: 'sal, al gusto' },
     },

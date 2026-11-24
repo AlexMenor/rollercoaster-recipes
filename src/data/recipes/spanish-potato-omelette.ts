@@ -12,6 +12,7 @@ const recipe: Recipe = {
   spotifyTrackId: '0yCnKUP85AQ91lu93B3wTb',
   ingredients: [
     {
+      ingredientId: 'potato',
       amount: 1,
       unit: 'kg',
       name: {
@@ -21,6 +22,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 300,
       unit: 'ml',
       name: {
@@ -30,16 +32,19 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'onion',
       amount: 1,
       unit: 'pcs',
       name: { en: 'large onion', tr: 'büyük soğan', es: 'cebolla grande' },
     },
     {
+      ingredientId: 'egg',
       amount: 8,
       unit: 'pcs',
       name: { en: 'large eggs', tr: 'L boy yumurta', es: 'huevos tamaño L' },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'pinch',
       name: { en: 'salt, to taste', tr: 'damak tadına göre tuz', es: 'sal, al gusto' },

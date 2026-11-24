@@ -12,6 +12,7 @@ const recipe: Recipe = {
   spotifyTrackId: '7037bX3jdaUWUAXL12CHGy',
   ingredients: [
     {
+      ingredientId: 'pasta',
       amount: 220,
       unit: 'g',
       name: {
@@ -21,65 +22,77 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'beef',
       amount: 250,
       unit: 'g',
       name: { en: 'ground beef', tr: 'kıyma', es: 'carne picada de ternera' },
     },
     {
+      ingredientId: 'onion',
       amount: 0.5,
       unit: 'pcs',
       name: { en: 'onion', tr: 'soğan', es: 'cebolla' },
     },
     {
+      ingredientId: 'carrot',
       amount: 1,
       unit: 'pcs',
       name: { en: 'small carrot', tr: 'küçük havuç', es: 'zanahoria pequeña' },
     },
     {
+      ingredientId: 'tomato',
       amount: 300,
       unit: 'g',
       name: { en: 'tomato passata', tr: 'domates püresi', es: 'passata de tomate' },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'olive oil', tr: 'zeytinyağı', es: 'aceite de oliva' },
     },
     {
+      ingredientId: 'salt',
       amount: 0.75,
       unit: 'tsp',
       name: { en: 'fine salt, plus more for the pasta water', tr: 'ince tuz, makarna suyu için biraz daha', es: 'sal fina, y un poco más para el agua de la pasta' },
     },
     {
+      ingredientId: 'black-pepper',
       amount: 0.5,
       unit: 'tsp',
       name: { en: 'black pepper', tr: 'karabiber', es: 'pimienta negra' },
     },
     {
+      ingredientId: 'garlic',
       amount: 1,
       unit: 'pcs',
       optional: true,
       name: { en: 'garlic clove', tr: 'diş sarımsak', es: 'diente de ajo' },
     },
     {
+      ingredientId: 'wine',
       amount: 60,
       unit: 'ml',
       optional: true,
       name: { en: 'red or white wine', tr: 'kırmızı veya beyaz şarap', es: 'vino tinto o blanco' },
     },
     {
+      ingredientId: 'oregano',
       amount: 1,
       unit: 'tsp',
       optional: true,
       name: { en: 'dried oregano', tr: 'kuru kekik', es: 'orégano seco' },
     },
     {
+      ingredientId: 'bay-leaf',
       amount: 1,
       unit: 'pcs',
       optional: true,
       name: { en: 'bay leaf', tr: 'defne yaprağı', es: 'hoja de laurel' },
     },
     {
+      ingredientId: 'parmesan',
       amount: 20,
       unit: 'g',
       optional: true,

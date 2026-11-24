@@ -11,22 +11,26 @@ const recipe: Recipe = {
   spotifyTrackId: '57NbelD7NoWpb6dXVcOEbM',
   ingredients: [
     {
+      ingredientId: 'oats',
       amount: 100,
       unit: 'g',
       name: { en: 'rolled oats', tr: 'yulaf ezmesi', es: 'copos de avena' },
     },
     {
+      ingredientId: 'milk',
       amount: 400,
       unit: 'g',
       name: { en: 'milk', tr: 'süt', es: 'leche' },
     },
     {
+      ingredientId: 'cinnamon',
       amount: 1,
       unit: 'tsp',
       optional: true,
       name: { en: 'ground cinnamon, to taste', tr: 'damak tadına göre toz tarçın', es: 'canela molida, al gusto' },
     },
     {
+      ingredientId: 'orange',
       amount: 0.5,
       unit: 'pcs',
       optional: true,

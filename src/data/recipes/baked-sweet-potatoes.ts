@@ -16,21 +16,25 @@ const recipe: Recipe = {
   spotifyTrackId: '7xB3hSztVbX6xFvQqEGKud',
   ingredients: [
     {
+      ingredientId: 'sweet-potato',
       amount: 1,
       unit: 'pcs',
       name: { en: 'medium sweet potato', tr: 'orta boy tatlı patates', es: 'boniato mediano' },
     },
     {
+      ingredientId: 'olive-oil',
       amount: 1,
       unit: 'tbsp',
       name: { en: 'olive oil', tr: 'zeytinyağı', es: 'aceite de oliva' },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'pinch',
       name: { en: 'salt', tr: 'tuz', es: 'sal' },
     },
     {
+      ingredientId: 'black-pepper',
       amount: 1,
       unit: 'pinch',
       name: { en: 'black pepper', tr: 'karabiber', es: 'pimienta negra' },

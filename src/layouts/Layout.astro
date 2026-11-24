@@ -38,7 +38,7 @@ const fullTitle = title ? `${title} · Rollercoaster Recipes` : 'Rollercoaster R
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#f9e9d1" />
+    <meta name="theme-color" content="#fbf1e2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=2" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -89,11 +89,12 @@ const fullTitle = title ? `${title} · Rollercoaster Recipes` : 'Rollercoaster R
     <slot name="head" />
   </head>
   <body class="min-h-screen">
-    <div class="mx-auto max-w-[1180px] px-[clamp(20px,5vw,56px)] pt-4 pb-[calc(35.2px*2)]">
-      <header class="no-print flex items-center justify-end gap-4 pt-2">
+    <a class="skip-link no-print" href="#main-content">{ui[locale].skipToContent}</a>
+    <div class="site-shell">
+      <header class="site-header no-print">
         {
           showBrand && (
-            <a href={`/${locale}`} class="mr-auto font-heading text-xl no-underline hover:underline">
+            <a href={`/${locale}`} class="brand-link">
               Rollercoaster Recipes
             </a>
           )
@@ -101,9 +102,13 @@ const fullTitle = title ? `${title} · Rollercoaster Recipes` : 'Rollercoaster R
         <slot name="header" />
         <LanguageSwitcher locale={locale} slugs={slugs} />
       </header>
-      <main>
+      <main id="main-content" tabindex="-1">
         <slot />
       </main>
+      <footer class="site-footer no-print">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20S3 14.5 3 8.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1C21 14.5 12 20 12 20Z" /></svg>
+        <span>Rollercoaster Recipes</span>
+      </footer>
     </div>
     <script>
       // Service worker registration is prod-only: caching dev pages would

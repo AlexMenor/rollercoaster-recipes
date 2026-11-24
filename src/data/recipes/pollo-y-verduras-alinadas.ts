@@ -25,6 +25,7 @@ const recipe: Recipe = {
   spotifyTrackId: '3APHT3KjbHi9OllkVQsuXF',
   ingredients: [
     {
+      ingredientId: 'chicken',
       amount: 6,
       unit: 'pcs',
       group: main,
@@ -35,18 +36,21 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'zucchini',
       amount: 1,
       unit: 'pcs',
       group: main,
       name: { en: 'zucchini', tr: 'kabak', es: 'calabacín' },
     },
     {
+      ingredientId: 'bell-pepper',
       amount: 1,
       unit: 'pcs',
       group: main,
       name: { en: 'large red bell pepper', tr: 'büyük kırmızı biber', es: 'pimiento rojo grande' },
     },
     {
+      ingredientId: 'tomato',
       amount: 1,
       unit: 'pcs',
       group: main,
@@ -57,18 +61,21 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'red-onion',
       amount: 1,
       unit: 'pcs',
       group: main,
       name: { en: 'red onion', tr: 'kırmızı soğan', es: 'cebolla morada' },
     },
     {
+      ingredientId: 'green-olives',
       amount: 50,
       unit: 'g',
       group: main,
       name: { en: 'green olives', tr: 'yeşil zeytin', es: 'aceitunas verdes' },
     },
     {
+      ingredientId: 'black-olives',
       amount: 50,
       unit: 'g',
       group: main,
@@ -79,6 +86,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'parsley',
       amount: 1,
       unit: 'pcs',
       group: main,
@@ -90,18 +98,21 @@ const recipe: Recipe = {
       optional: true,
     },
     {
+      ingredientId: 'olive-oil',
       amount: 120,
       unit: 'ml',
       group: dressing,
       name: { en: 'extra virgin olive oil', tr: 'sızma zeytinyağı', es: 'aceite de oliva virgen extra' },
     },
     {
+      ingredientId: 'lemon',
       amount: 4,
       unit: 'tbsp',
       group: dressing,
       name: { en: 'freshly squeezed lemon juice', tr: 'taze sıkılmış limon suyu', es: 'zumo de limón recién exprimido' },
     },
     {
+      ingredientId: 'lemon',
       amount: 1,
       unit: 'pinch',
       optional: true,
@@ -109,18 +120,21 @@ const recipe: Recipe = {
       name: { en: 'finely grated lemon zest', tr: 'ince rendelenmiş limon kabuğu', es: 'ralladura fina de limón' },
     },
     {
+      ingredientId: 'oregano',
       amount: 2,
       unit: 'tsp',
       group: dressing,
       name: { en: 'dried oregano', tr: 'kuru kekik', es: 'orégano seco' },
     },
     {
+      ingredientId: 'garlic',
       amount: 1,
       unit: 'pcs',
       group: dressing,
       name: { en: 'garlic clove', tr: 'diş sarımsak', es: 'diente de ajo' },
     },
     {
+      ingredientId: 'black-pepper',
       amount: 1,
       unit: 'pinch',
       group: dressing,
@@ -131,6 +145,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredientId: 'salt',
       amount: 1,
       unit: 'pinch',
       group: dressing,

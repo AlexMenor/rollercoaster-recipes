@@ -19,7 +19,8 @@ const cards = await Promise.all(
     const image = r.picture
       ? await getImage({
           src: r.picture,
-          width: 300,
+          width: 600,
+          quality: 'high',
         })
       : undefined;
 
@@ -43,28 +44,25 @@ const cards = await Promise.all(
 ---
 
 <Layout locale={locale} title="">
-  <section
-    class="relative mx-[calc(50%-50vw)] grid items-center gap-[clamp(20px,3vw,56px)] py-6 md:grid-cols-[minmax(300px,48%)_minmax(0,1fr)]"
-  >
+  <section class="home-hero">
     <Image
       src={brandCats}
-      alt="Two cats riding a rollercoaster"
+      alt={t.brandImageAlt}
       widths={[400, 600, 800, 1100, 1535]}
-      sizes="(min-width: 1180px) 540px, (min-width: 768px) 48vw, 100vw"
+      sizes="(min-width: 1180px) 500px, (min-width: 768px) 44vw, 320px"
       loading="eager"
       fetchpriority="high"
-      class="block max-h-[440px] w-full object-contain object-left"
+      class="hero-cats"
     />
-    <div class="pr-[clamp(20px,5vw,56px)] pl-[clamp(20px,5vw,56px)] md:pl-0">
-      <h1 class="m-0 text-[clamp(46px,6.5vw,80px)] leading-[1.02] tracking-[-0.01em]">
+    <div class="hero-copy">
+      <h1>
         <span class="block">Rollercoaster</span>
         <span class="block text-accent">Recipes</span>
       </h1>
-      <p class="mt-4 max-w-[46ch] text-[17px] text-ink/80">{t.tagline}</p>
+      <p>{t.tagline}</p>
       <svg
         viewBox="0 0 720 90"
-        width="min(520px,90%)"
-        class="mt-4 block"
+        class="hero-trail"
         aria-hidden="true"
       >
         <path
@@ -89,5 +87,7 @@ const cards = await Promise.all(
     prep={t.prep}
     total={t.total}
     recipeHeading={t.recipes}
+    clearSearch={t.clearSearch}
+    locale={locale}
   />
 </Layout>
