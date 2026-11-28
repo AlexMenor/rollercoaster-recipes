@@ -99,24 +99,27 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { onion: { ingredient: 1 }, garlic: { ingredient: 2 } },
       text: {
-        en: 'Grate the onions and gently squeeze out the excess liquid. Crush or finely grate the garlic.',
-        tr: 'Soğanları rendeleyin ve fazla suyunu hafifçe sıkın. Sarımsakları ezin veya ince rendeleyin.',
-        es: 'Ralla las cebollas y apriétalas suavemente para retirar el exceso de líquido. Machaca o ralla fino el ajo.',
+        en: 'Grate the onions ({amount:onion}) and gently squeeze out the excess liquid. Crush or finely grate the garlic ({amount:garlic}).',
+        tr: 'Soğanları ({amount:onion}) rendeleyin ve fazla suyunu hafifçe sıkın. Sarımsakları ({amount:garlic}) ezin veya ince rendeleyin.',
+        es: 'Ralla las cebollas ({amount:onion}) y apriétalas suavemente para retirar el exceso de líquido. Machaca o ralla fino el ajo ({amount:garlic}).',
       },
     },
     {
+      amounts: { parsley: { ingredient: 5 }, bread: { ingredient: 4 } },
       text: {
-        en: 'Wash the parsley, remove the thick stems, and finely chop the leaves. Crumble the soft inside of the bread. If it is fresh, crumble it directly; if it is very dry, dampen it lightly and squeeze out the excess water. Wholemeal bread works too, and dried breadcrumbs are not essential.',
-        tr: 'Maydanozu yıkayın, kalın saplarını ayırın ve ince ince doğrayın. Ekmeğin içini ufalayın. Tazeyse doğrudan ufalayabilirsiniz; çok kuruysa hafifçe ıslatıp fazla suyunu sıkın. Esmer ekmek de kullanabilirsiniz, galeta unu şart değil.',
-        es: 'Lava el perejil, retira los tallos gruesos y pícalo fino. Desmenuza la miga del pan. Si está fresco, desmenúzalo directamente; si está muy seco, humedécelo un poco y escurre el exceso de agua. También sirve el pan integral; no hace falta usar pan rallado seco.',
+        en: 'Wash the parsley ({amount:parsley}), remove the thick stems, and finely chop the leaves. Crumble the soft inside of the bread ({amount:bread} slices). If it is fresh, crumble it directly; if it is very dry, dampen it lightly and squeeze out the excess water. Wholemeal bread works too, and dried breadcrumbs are not essential.',
+        tr: 'Maydanozu ({amount:parsley}) yıkayın, kalın saplarını ayırın ve ince ince doğrayın. Ekmeğin içini ({amount:bread} dilim) ufalayın. Tazeyse doğrudan ufalayabilirsiniz; çok kuruysa hafifçe ıslatıp fazla suyunu sıkın. Esmer ekmek de kullanabilirsiniz, galeta unu şart değil.',
+        es: 'Lava el perejil ({amount:parsley}), retira los tallos gruesos y pícalo fino. Desmenuza la miga del pan ({amount:bread} rebanadas). Si está fresco, desmenúzalo directamente; si está muy seco, humedécelo un poco y escurre el exceso de agua. También sirve el pan integral; no hace falta usar pan rallado seco.',
       },
     },
     {
+      amounts: { beef: { ingredient: 0 }, egg: { ingredient: 3 }, salt: { ingredient: 6 }, cumin: { ingredient: 7 }, pepper: { ingredient: 8 }, paprika: { ingredient: 9 }, chili: { ingredient: 10 } },
       text: {
-        en: 'Put the ground beef in a large bowl. Add the onion, garlic, egg, crumbled bread, parsley, salt, cumin, black pepper, and sweet paprika, plus the chili flakes if using. Knead for 8-10 minutes. There is no need to add oil: the beef already has enough fat.',
-        tr: 'Kıymayı büyük bir kaba koyun. Soğan, sarımsak, yumurta, ufalanmış ekmek, maydanoz, tuz, kimyon, karabiber ve tatlı toz kırmızı biberi ekleyin. İsterseniz pul biberi de ekleyin. 8-10 dakika yoğurun. Kıyma yeterince yağlı olduğu için ekstra yağ eklemenize gerek yok.',
-        es: 'Pon la carne picada en un bol grande. Añade la cebolla, el ajo, el huevo, el pan desmenuzado, el perejil, la sal, el comino, la pimienta negra y el pimentón dulce, además de los copos de chile si los usas. Amasa durante 8-10 minutos. No hace falta añadir aceite: la carne ya tiene suficiente grasa.',
+        en: 'Put the ground beef ({amount:beef}) in a large bowl. Add the onion, garlic, egg ({amount:egg}), crumbled bread, parsley, salt ({amount:salt}), cumin ({amount:cumin}), black pepper ({amount:pepper}), and sweet paprika ({amount:paprika}), plus the chili flakes ({amount:chili}) if using. Knead for 8-10 minutes. There is no need to add oil: the beef already has enough fat.',
+        tr: 'Kıymayı ({amount:beef}) büyük bir kaba koyun. Soğan, sarımsak, yumurta ({amount:egg}), ufalanmış ekmek, maydanoz, tuz ({amount:salt}), kimyon ({amount:cumin}), karabiber ({amount:pepper}) ve tatlı toz kırmızı biberi ({amount:paprika}) ekleyin. İsterseniz pul biberi ({amount:chili}) de ekleyin. 8-10 dakika yoğurun. Kıyma yeterince yağlı olduğu için ekstra yağ eklemenize gerek yok.',
+        es: 'Pon la carne picada ({amount:beef}) en un bol grande. Añade la cebolla, el ajo, el huevo ({amount:egg}), el pan desmenuzado, el perejil, la sal ({amount:salt}), el comino ({amount:cumin}), la pimienta negra ({amount:pepper}) y el pimentón dulce ({amount:paprika}), además de los copos de chile ({amount:chili}) si los usas. Amasa durante 8-10 minutos. No hace falta añadir aceite: la carne ya tiene suficiente grasa.',
       },
     },
     {

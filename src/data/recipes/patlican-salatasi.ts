@@ -62,10 +62,11 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { eggplant: { ingredient: 0 } },
       text: {
-        en: "Wash the eggplants and make a few small cuts with a knife so they don't burst while cooking. Roast them in the oven at 200°C for 30-40 minutes, until very soft and the skin is wrinkled.",
-        tr: 'Patlıcanları yıkayıp pişerken patlamamaları için bıçakla birkaç küçük kesik atın. Fırında 200°C’de 30-40 dakika, iyice yumuşayıp kabukları buruşana kadar pişirin.',
-        es: 'Lava las berenjenas y hazles unos pequeños cortes con un cuchillo para evitar que exploten durante la cocción. Ásalas en el horno a 200 °C durante 30-40 minutos, hasta que estén muy blandas y la piel quede arrugada.',
+        en: "Wash the eggplants ({amount:eggplant}) and make a few small cuts with a knife so they don't burst while cooking. Roast them in the oven at 200°C for 30-40 minutes, until very soft and the skin is wrinkled.",
+        tr: 'Patlıcanları ({amount:eggplant}) yıkayıp pişerken patlamamaları için bıçakla birkaç küçük kesik atın. Fırında 200°C’de 30-40 dakika, iyice yumuşayıp kabukları buruşana kadar pişirin.',
+        es: 'Lava las berenjenas ({amount:eggplant}) y hazles unos pequeños cortes con un cuchillo para evitar que exploten durante la cocción. Ásalas en el horno a 200 °C durante 30-40 minutos, hasta que estén muy blandas y la piel quede arrugada.',
       },
     },
     {
@@ -76,17 +77,19 @@ const recipe: Recipe = {
       },
     },
     {
+      amounts: { yogurt: { ingredient: 1 }, garlic: { ingredient: 2 }, salt: { ingredient: 3 } },
       text: {
-        en: 'In a bowl, mix the roasted eggplant with the yogurt, the crushed garlic and the salt. Stir well until creamy.',
-        tr: 'Bir kapta közlenmiş patlıcanı yoğurt, ezilmiş sarımsak ve tuzla karıştırın. Kremamsı bir kıvam alana dek iyice karıştırın.',
-        es: 'En un bol mezcla la berenjena asada, el yogur, el ajo machacado y la sal. Remueve bien hasta que quede cremoso.',
+        en: 'In a bowl, mix the roasted eggplant with the yogurt ({amount:yogurt}), the crushed garlic ({amount:garlic}) and the salt ({amount:salt}). Stir well until creamy.',
+        tr: 'Bir kapta közlenmiş patlıcanı yoğurt ({amount:yogurt}), ezilmiş sarımsak ({amount:garlic}) ve tuzla ({amount:salt}) karıştırın. Kremamsı bir kıvam alana dek iyice karıştırın.',
+        es: 'En un bol mezcla la berenjena asada, el yogur ({amount:yogurt}), el ajo machacado ({amount:garlic}) y la sal ({amount:salt}). Remueve bien hasta que quede cremoso.',
       },
     },
     {
+      amounts: { pomegranate: { ingredient: 4 } },
       text: {
-        en: 'Spread the eggplant-yogurt mixture on a plate and serve cold or at room temperature. A drizzle of olive oil and a sprinkle of pomegranate seeds on top work well. It is great with pita bread or alongside grilled meats.',
-        tr: 'Patlıcanlı yoğurt karışımını bir tabağa yayın ve soğuk ya da oda sıcaklığında servis edin. Üzerine zeytinyağı gezdirip nar taneleri serpebilirsiniz. Pideyle ya da ızgara etlerin yanında harika olur.',
-        es: 'Pon la mezcla de berenjena y yogur en un plato y sirve fría o a temperatura ambiente. Un chorrito de aceite de oliva y unas semillas de granada por encima quedan muy bien. Va genial con pan de pita o como acompañamiento de carnes a la parrilla.',
+        en: 'Spread the eggplant-yogurt mixture on a plate and serve cold or at room temperature. A drizzle of olive oil and seeds from the pomegranate ({amount:pomegranate}) on top work well. It is great with pita bread or alongside grilled meats.',
+        tr: 'Patlıcanlı yoğurt karışımını bir tabağa yayın ve soğuk ya da oda sıcaklığında servis edin. Üzerine zeytinyağı gezdirip nar ({amount:pomegranate}) taneleri serpebilirsiniz. Pideyle ya da ızgara etlerin yanında harika olur.',
+        es: 'Pon la mezcla de berenjena y yogur en un plato y sirve fría o a temperatura ambiente. Un chorrito de aceite de oliva y las semillas de la granada ({amount:pomegranate}) por encima quedan muy bien. Va genial con pan de pita o como acompañamiento de carnes a la parrilla.',
       },
     },
   ],

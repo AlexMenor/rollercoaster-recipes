@@ -121,28 +121,31 @@ const recipe: Recipe = {
     {
       illustration: 'cakeWetMixture',
       ingredients: [{ ingredient: 0 }, { ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }, { ingredient: 4 }],
+      amounts: { eggs: { ingredient: 0 }, sugar: { ingredient: 1 }, vanilla: { ingredient: 2 }, oil: { ingredient: 3 }, milk: { ingredient: 4 } },
       text: {
-        en: 'Beat the eggs with the sugar and vanilla sugar. Add the olive oil and milk, then mix again.',
-        tr: 'Yumurtaları şeker ve vanilin şekeriyle çırpın. Zeytinyağını ve sütü ekleyip tekrar karıştırın.',
-        es: 'Bate los huevos con el azúcar y el azúcar vainillado. Añade el aceite de oliva y la leche, y vuelve a mezclar.',
+        en: 'Beat the eggs ({amount:eggs}) with the sugar ({amount:sugar}) and vanilla sugar ({amount:vanilla} packet). Add the olive oil ({amount:oil}) and milk ({amount:milk}), then mix again.',
+        tr: 'Yumurtaları ({amount:eggs}) şeker ({amount:sugar}) ve vanilin şekeriyle ({amount:vanilla} paket) çırpın. Zeytinyağını ({amount:oil}) ve sütü ({amount:milk}) ekleyip tekrar karıştırın.',
+        es: 'Bate los huevos ({amount:eggs}) con el azúcar ({amount:sugar}) y el azúcar vainillado ({amount:vanilla} sobre). Añade el aceite de oliva ({amount:oil}) y la leche ({amount:milk}), y vuelve a mezclar.',
       },
     },
     {
       illustration: 'plainCakeBatter',
       ingredients: [{ ingredient: 5 }, { ingredient: 6 }, { ingredient: 7 }],
+      amounts: { flour: { ingredient: 5 }, bakingPowder: { ingredient: 6 }, cinnamon: { ingredient: 7 } },
       text: {
-        en: 'In a separate bowl, combine the flour, baking powder, and cinnamon. Add the dry mixture to the wet mixture and stir just until combined.',
-        tr: 'Ayrı bir kapta unu, kabartma tozunu ve tarçını karıştırın. Kuru karışımı sıvı karışıma ekleyip yalnızca birleşene kadar karıştırın.',
-        es: 'En otro bol, mezcla la harina, la levadura química y la canela. Añade los ingredientes secos a la mezcla líquida y remueve solo hasta integrar.',
+        en: 'In a separate bowl, combine the flour ({amount:flour}), baking powder ({amount:bakingPowder}), and cinnamon ({amount:cinnamon}). Add the dry mixture to the wet mixture and stir just until combined.',
+        tr: 'Ayrı bir kapta unu ({amount:flour}), kabartma tozunu ({amount:bakingPowder}) ve tarçını ({amount:cinnamon}) karıştırın. Kuru karışımı sıvı karışıma ekleyip yalnızca birleşene kadar karıştırın.',
+        es: 'En otro bol, mezcla la harina ({amount:flour}), la levadura química ({amount:bakingPowder}) y la canela ({amount:cinnamon}). Añade los ingredientes secos a la mezcla líquida y remueve solo hasta integrar.',
       },
     },
     {
       illustration: 'carrotWalnutBatter',
       ingredients: [{ ingredient: 8 }, { ingredient: 9, portion: 'divided' }],
+      amounts: { walnuts: { ingredient: 9 }, carrot: { ingredient: 8 } },
       text: {
-        en: 'Fold in the grated carrots and most of the walnuts. Reserve a small amount of walnuts if you plan to add the optional frosting and topping.',
-        tr: 'Rendelenmiş havuçları ve cevizin büyük kısmını hamura katın. İsteğe bağlı krema ve üst süslemeyi yapacaksanız az miktarda ceviz ayırın.',
-        es: 'Incorpora la zanahoria rallada y la mayor parte de las nueces. Reserva una pequeña cantidad de nueces si vas a añadir la cobertura opcional.',
+        en: 'Measure out the walnuts ({amount:walnuts} in total). Reserve a small amount if you plan to add the optional frosting and topping. Fold the rest into the batter with the grated carrots ({amount:carrot}).',
+        tr: 'Cevizi (toplam {amount:walnuts}) ölçün. İsteğe bağlı krema ve üst süslemeyi yapacaksanız az miktarda ceviz ayırın. Kalanını rendelenmiş havuçlarla ({amount:carrot}) birlikte hamura katın.',
+        es: 'Mide las nueces ({amount:walnuts} en total). Reserva una pequeña cantidad si vas a añadir la cobertura opcional. Incorpora el resto a la masa junto con la zanahoria rallada ({amount:carrot}).',
       },
     },
     {
@@ -166,10 +169,11 @@ const recipe: Recipe = {
     {
       useRecipePicture: true,
       ingredients: [{ ingredient: 10 }, { ingredient: 11 }, { ingredient: 12 }, { ingredient: 9, portion: 'reserved' }],
+      amounts: { cheese: { ingredient: 10 }, sugar: { ingredient: 11 }, vanilla: { ingredient: 12 } },
       text: {
-        en: 'Optional frosting: mix the cream cheese with the sugar and vanilla sugar until smooth. If possible, refrigerate it briefly, then spread it over the cooled cake. Crack the reserved walnuts into small irregular pieces and scatter them over the frosting.',
-        tr: 'İsteğe bağlı krema için labne veya krem peyniri şeker ve vanilin şekeriyle pürüzsüz olana kadar karıştırın. Mümkünse kısa bir süre buzdolabında bekletin, ardından soğuyan kekin üzerine sürün. Ayırdığınız cevizleri küçük, düzensiz parçalara kırıp kremanın üzerine serpiştirin.',
-        es: 'Cobertura opcional: mezcla el queso crema con el azúcar y el azúcar vainillado hasta que quede suave. Si es posible, refrigérala brevemente y después extiéndela sobre el bizcocho frío. Rompe las nueces reservadas en trocitos irregulares y espárcelos sobre la cobertura.',
+        en: 'Optional frosting: mix the cream cheese ({amount:cheese}) with the sugar ({amount:sugar}) and vanilla sugar ({amount:vanilla}) until smooth. If possible, refrigerate it briefly, then spread it over the cooled cake. Crack the reserved walnuts into small irregular pieces and scatter them over the frosting.',
+        tr: 'İsteğe bağlı krema için labne veya krem peyniri ({amount:cheese}) şeker ({amount:sugar}) ve vanilin şekeriyle ({amount:vanilla}) pürüzsüz olana kadar karıştırın. Mümkünse kısa bir süre buzdolabında bekletin, ardından soğuyan kekin üzerine sürün. Ayırdığınız cevizleri küçük, düzensiz parçalara kırıp kremanın üzerine serpiştirin.',
+        es: 'Cobertura opcional: mezcla el queso crema ({amount:cheese}) con el azúcar ({amount:sugar}) y el azúcar vainillado ({amount:vanilla}) hasta que quede suave. Si es posible, refrigérala brevemente y después extiéndela sobre el bizcocho frío. Rompe las nueces reservadas en trocitos irregulares y espárcelos sobre la cobertura.',
       },
     },
   ],

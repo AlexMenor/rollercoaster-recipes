@@ -165,24 +165,27 @@ const recipe: Recipe = {
       },
     },
     {
+      amounts: { juice: { ingredient: 9 }, garlic: { ingredient: 12 }, zest: { ingredient: 10 }, oregano: { ingredient: 11 }, salt: { ingredient: 14 }, pepper: { ingredient: 13 }, oil: { ingredient: 8 } },
       text: {
-        en: 'Grate or finely chop the garlic. Squeeze the lemons, following the juice quantity in the ingredient list. Put the juice, a little zest if using, the garlic, oregano, salt, and black pepper in a jar with a lid. Add a little more juice if you prefer it sharper. Shake to help dissolve the salt, add the olive oil, and shake again.',
-        tr: 'Sarımsağı rendeleyin veya ince doğrayın. Malzeme listesindeki limon suyu miktarını esas alarak limonları sıkın. Suyu, kullanıyorsanız biraz limon kabuğu rendesini, sarımsağı, kekiği, tuzu ve karabiberi kapaklı bir kavanoza koyun. Daha ekşi seviyorsanız biraz daha limon suyu ekleyin. Tuzun çözünmesi için çalkalayın, zeytinyağını ekleyip tekrar çalkalayın.',
-        es: 'Ralla o pica fino el ajo. Exprime los limones siguiendo la cantidad de zumo indicada en la lista de ingredientes. Pon el zumo, un poco de ralladura si la usas, el ajo, el orégano, la sal y la pimienta en un bote con tapa. Añade un poco más de zumo si lo prefieres más ácido. Agita para ayudar a disolver la sal, añade el aceite de oliva y vuelve a agitar.',
+        en: 'Grate or finely chop the garlic ({amount:garlic}). Squeeze the lemons to get {amount:juice} of juice. Put the juice, zest ({amount:zest}) if using, the garlic, oregano ({amount:oregano}), salt ({amount:salt}), and black pepper ({amount:pepper}) in a jar with a lid. Add a little more juice if you prefer it sharper. Shake to help dissolve the salt, add the olive oil ({amount:oil}), and shake again.',
+        tr: 'Sarımsağı ({amount:garlic}) rendeleyin veya ince doğrayın. {amount:juice} limon suyu elde etmek için limonları sıkın. Suyu, kullanıyorsanız limon kabuğu rendesini ({amount:zest}), sarımsağı, kekiği ({amount:oregano}), tuzu ({amount:salt}) ve karabiberi ({amount:pepper}) kapaklı bir kavanoza koyun. Daha ekşi seviyorsanız biraz daha limon suyu ekleyin. Tuzun çözünmesi için çalkalayın, zeytinyağını ({amount:oil}) ekleyip tekrar çalkalayın.',
+        es: 'Ralla o pica fino el ajo ({amount:garlic}). Exprime los limones hasta obtener {amount:juice} de zumo. Pon el zumo, ralladura ({amount:zest}) si la usas, el ajo, el orégano ({amount:oregano}), la sal ({amount:salt}) y la pimienta ({amount:pepper}) en un bote con tapa. Añade un poco más de zumo si lo prefieres más ácido. Agita para ayudar a disolver la sal, añade el aceite de oliva ({amount:oil}) y vuelve a agitar.',
       },
     },
     {
+      amounts: { onion: { ingredient: 4 }, zucchini: { ingredient: 1 }, pepper: { ingredient: 2 }, tomato: { ingredient: 3 } },
       text: {
-        en: 'Halve the onion. Cut the zucchini into thick half-moons, the red pepper into large squares, and the tomato into wedges. Put all the vegetables in a large bowl.',
-        tr: 'Soğanı ikiye bölün. Kabağı kalın yarım ay dilimlerine, kırmızı biberi büyük karelere, domatesi dilimlere kesin. Tüm sebzeleri geniş bir kaseye koyun.',
-        es: 'Corta la cebolla por la mitad. Corta el calabacín en medialunas gruesas, el pimiento en cuadrados grandes y el tomate en gajos. Pon todas las verduras en un bol grande.',
+        en: 'Halve the onion ({amount:onion}). Cut the zucchini ({amount:zucchini}) into thick half-moons, the red pepper ({amount:pepper}) into large squares, and the tomato ({amount:tomato}) into wedges. Put all the vegetables in a large bowl.',
+        tr: 'Soğanı ({amount:onion}) ikiye bölün. Kabağı ({amount:zucchini}) kalın yarım ay dilimlerine, kırmızı biberi ({amount:pepper}) büyük karelere, domatesi ({amount:tomato}) dilimlere kesin. Tüm sebzeleri geniş bir kaseye koyun.',
+        es: 'Corta la cebolla ({amount:onion}) por la mitad. Corta el calabacín ({amount:zucchini}) en medialunas gruesas, el pimiento ({amount:pepper}) en cuadrados grandes y el tomate ({amount:tomato}) en gajos. Pon todas las verduras en un bol grande.',
       },
     },
     {
+      amounts: { greenOlives: { ingredient: 5 }, blackOlives: { ingredient: 6 }, chicken: { ingredient: 0 } },
       text: {
-        en: 'Pit the green and black olives if you prefer. Add them and the chicken to the bowl with the vegetables. Shake the dressing again, pour all of it into the bowl, and mix well until everything is evenly coated.',
-        tr: 'Dilerseniz yeşil ve siyah zeytinlerin çekirdeklerini çıkarın. Zeytinleri ve tavuğu sebzelerin olduğu kaseye ekleyin. Sosu tekrar çalkalayın, tamamını kaseye dökün ve tüm malzemeler sosla eşit şekilde kaplanana kadar iyice karıştırın.',
-        es: 'Deshuesa las aceitunas verdes y negras si lo prefieres. Añádelas junto con el pollo al bol con las verduras. Agita de nuevo el aliño, viértelo entero en el bol y mezcla bien hasta que todo quede impregnado de manera uniforme.',
+        en: 'Pit the green olives ({amount:greenOlives}) and black olives ({amount:blackOlives}) if you prefer. Add them and the chicken ({amount:chicken}) to the bowl with the vegetables. Shake the dressing again, pour all of it into the bowl, and mix well until everything is evenly coated.',
+        tr: 'Dilerseniz yeşil zeytinlerin ({amount:greenOlives}) ve siyah zeytinlerin ({amount:blackOlives}) çekirdeklerini çıkarın. Zeytinleri ve tavuğu ({amount:chicken}) sebzelerin olduğu kaseye ekleyin. Sosu tekrar çalkalayın, tamamını kaseye dökün ve tüm malzemeler sosla eşit şekilde kaplanana kadar iyice karıştırın.',
+        es: 'Deshuesa las aceitunas verdes ({amount:greenOlives}) y negras ({amount:blackOlives}) si lo prefieres. Añádelas junto con el pollo ({amount:chicken}) al bol con las verduras. Agita de nuevo el aliño, viértelo entero en el bol y mezcla bien hasta que todo quede impregnado de manera uniforme.',
       },
     },
     {
@@ -193,10 +196,11 @@ const recipe: Recipe = {
       },
     },
     {
+      amounts: { herbs: { ingredient: 7 } },
       text: {
-        en: 'Roast at 210°C for 25 minutes, then check that the chicken is cooked through and the vegetables are tender. If needed, continue roasting a little longer, checking frequently so the chicken does not become dry or tough. The time will vary with the size and cut of the chicken. If using parsley or other fresh herbs, chop them and sprinkle them over the cooked dish. Serve with the pan juices.',
-        tr: '210°C’de 25 dakika pişirin, ardından tavuğun tamamen pişip pişmediğini ve sebzelerin yumuşayıp yumuşamadığını kontrol edin. Gerekirse biraz daha pişirin; tavuğun kurumaması veya sertleşmemesi için sık sık kontrol edin. Süre, tavuk parçalarının büyüklüğüne ve kullanılan bölüme göre değişir. Maydanoz veya başka taze ot kullanıyorsanız doğrayıp pişmiş yemeğin üzerine serpin. Tepsideki suyuyla servis edin.',
-        es: 'Hornea a 210 °C durante 25 minutos y comprueba que el pollo esté bien cocinado y las verduras tiernas. Si hace falta, prolonga un poco la cocción, comprobando a menudo para que el pollo no se reseque ni quede duro. El tiempo dependerá del tamaño y del corte del pollo. Si usas perejil u otras hierbas frescas, pícalas y espolvoréalas sobre el plato ya cocinado. Sirve con los jugos de la bandeja.',
+        en: 'Roast at 210°C for 25 minutes, then check that the chicken is cooked through and the vegetables are tender. If needed, continue roasting a little longer, checking frequently so the chicken does not become dry or tough. The time will vary with the size and cut of the chicken. If using parsley or other fresh herbs ({amount:herbs} small handful), chop them and sprinkle them over the cooked dish. Serve with the pan juices.',
+        tr: '210°C’de 25 dakika pişirin, ardından tavuğun tamamen pişip pişmediğini ve sebzelerin yumuşayıp yumuşamadığını kontrol edin. Gerekirse biraz daha pişirin; tavuğun kurumaması veya sertleşmemesi için sık sık kontrol edin. Süre, tavuk parçalarının büyüklüğüne ve kullanılan bölüme göre değişir. Maydanoz veya başka taze ot ({amount:herbs} küçük avuç) kullanıyorsanız doğrayıp pişmiş yemeğin üzerine serpin. Tepsideki suyuyla servis edin.',
+        es: 'Hornea a 210 °C durante 25 minutos y comprueba que el pollo esté bien cocinado y las verduras tiernas. Si hace falta, prolonga un poco la cocción, comprobando a menudo para que el pollo no se reseque ni quede duro. El tiempo dependerá del tamaño y del corte del pollo. Si usas perejil u otras hierbas frescas ({amount:herbs} puñado pequeño), pícalas y espolvoréalas sobre el plato ya cocinado. Sirve con los jugos de la bandeja.',
       },
     },
   ],

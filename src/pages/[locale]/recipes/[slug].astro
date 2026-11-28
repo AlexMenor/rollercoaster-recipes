@@ -11,6 +11,7 @@ import { ingredientIcons } from '../../../data/ingredients';
 import { locales, type Locale, type Recipe } from '../../../data/recipes/types';
 import { ui } from '../../../data/ui';
 import { formatAmount } from '../../../lib/format';
+import { formatStepText } from '../../../lib/step-amounts';
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
@@ -78,7 +79,7 @@ const preparationSteps = await Promise.all(recipe.steps.map(async (step, i) => {
     fit: 'cover', format: 'webp', quality: 'high',
   }) : undefined;
   return {
-    text: step.text[locale], ingredients: step.ingredients,
+    text: step.text[locale], amounts: step.amounts, ingredients: step.ingredients,
     image: image ? { src: image.src, srcSet: image.srcSet.attribute } : undefined,
     imageAlt: step.photo ? `${t.stepPhoto} ${i + 1}` : '',
   };
@@ -103,7 +104,7 @@ const jsonLd = {
   recipeInstructions: recipe.steps.map((step, i) => ({
     '@type': 'HowToStep',
     position: i + 1,
-    text: step.text[locale],
+    text: formatStepText(step.text[locale], step.amounts, recipe.ingredients, 1, t.units),
   })),
 };
 ---

@@ -86,24 +86,27 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { garlic: { ingredient: 2 } },
       text: {
-        en: 'Peel and chop the garlic. Heat a drizzle of olive oil in a large frying pan over medium heat and gently fry the garlic until lightly golden. Keep an eye on it and lower the heat if it colours too quickly.',
-        tr: 'Sarımsakları soyup doğrayın. Geniş bir tavada biraz zeytinyağını orta ateşte ısıtın ve sarımsakları hafifçe altın rengi alana kadar kavurun. Gözünüz üzerinde olsun; çok hızlı renk alırsa ateşi kısın.',
-        es: 'Pela y pica los ajos. Calienta un chorro de aceite de oliva en una sartén amplia a fuego medio y rehoga los ajos hasta que estén ligeramente dorados. Vigílalos y baja el fuego si se doran demasiado rápido.',
+        en: 'Peel and chop the garlic ({amount:garlic}). Heat a drizzle of olive oil in a large frying pan over medium heat and gently fry the garlic until lightly golden. Keep an eye on it and lower the heat if it colours too quickly.',
+        tr: 'Sarımsakları ({amount:garlic}) soyup doğrayın. Geniş bir tavada biraz zeytinyağını orta ateşte ısıtın ve sarımsakları hafifçe altın rengi alana kadar kavurun. Gözünüz üzerinde olsun; çok hızlı renk alırsa ateşi kısın.',
+        es: 'Pela y pica los ajos ({amount:garlic}). Calienta un chorro de aceite de oliva en una sartén amplia a fuego medio y rehoga los ajos hasta que estén ligeramente dorados. Vigílalos y baja el fuego si se doran demasiado rápido.',
       },
     },
     {
+      amounts: { tomato: { ingredient: 1 }, oregano: { ingredient: 3 } },
       text: {
-        en: 'Add the crushed tomatoes, oregano, and salt to taste. Cook over medium heat, stirring occasionally, until the sauce thickens. If it splatters, cover the pan partially. If it becomes too dry, add a little water.',
-        tr: 'Ezilmiş domatesi, kekiği ve damak tadınıza göre tuzu ekleyin. Ara sıra karıştırarak sos koyulaşana kadar orta ateşte pişirin. Sıçrarsa tavanın kapağını aralık bırakın. Çok kurursa biraz su ekleyin.',
-        es: 'Añade el tomate triturado, el orégano y sal al gusto. Cocina a fuego medio, removiendo de vez en cuando, hasta que la salsa espese. Si salpica, tapa parcialmente la sartén. Si se queda demasiado seca, añade un poco de agua.',
+        en: 'Add the crushed tomatoes ({amount:tomato}), oregano ({amount:oregano}), and salt to taste. Cook over medium heat, stirring occasionally, until the sauce thickens. If it splatters, cover the pan partially. If it becomes too dry, add a little water.',
+        tr: 'Ezilmiş domatesi ({amount:tomato}), kekiği ({amount:oregano}) ve damak tadınıza göre tuzu ekleyin. Ara sıra karıştırarak sos koyulaşana kadar orta ateşte pişirin. Sıçrarsa tavanın kapağını aralık bırakın. Çok kurursa biraz su ekleyin.',
+        es: 'Añade el tomate triturado ({amount:tomato}), el orégano ({amount:oregano}) y sal al gusto. Cocina a fuego medio, removiendo de vez en cuando, hasta que la salsa espese. Si salpica, tapa parcialmente la sartén. Si se queda demasiado seca, añade un poco de agua.',
       },
     },
     {
+      amounts: { eggplant: { ingredient: 0 } },
       text: {
-        en: 'While the sauce cooks, wash the eggplants and remove the stems. You can peel off a few strips of skin if you prefer. Cut into bite-size pieces, put in a bowl, season with salt, and coat generously with olive oil.',
-        tr: 'Sos pişerken patlıcanları yıkayıp saplarını kesin. İsterseniz kabuklarının bir kısmını şeritler halinde soyun. Lokmalık parçalara kesin, bir kaseye alın, tuz ekleyin ve zeytinyağıyla iyice kaplayın.',
-        es: 'Mientras se cocina la salsa, lava las berenjenas y retira el tallo. Puedes quitar unas tiras de piel si lo prefieres. Córtalas en trozos de bocado, ponlas en un bol, añade sal y úntalas generosamente con aceite de oliva.',
+        en: 'While the sauce cooks, wash the eggplants ({amount:eggplant}) and remove the stems. You can peel off a few strips of skin if you prefer. Cut into bite-size pieces, put in a bowl, season with salt, and coat generously with olive oil.',
+        tr: 'Sos pişerken patlıcanları ({amount:eggplant}) yıkayıp saplarını kesin. İsterseniz kabuklarının bir kısmını şeritler halinde soyun. Lokmalık parçalara kesin, bir kaseye alın, tuz ekleyin ve zeytinyağıyla iyice kaplayın.',
+        es: 'Mientras se cocina la salsa, lava las berenjenas ({amount:eggplant}) y retira el tallo. Puedes quitar unas tiras de piel si lo prefieres. Córtalas en trozos de bocado, ponlas en un bol, añade sal y úntalas generosamente con aceite de oliva.',
       },
     },
     {
@@ -114,10 +117,11 @@ const recipe: Recipe = {
       },
     },
     {
+      amounts: { honey: { ingredient: 4 }, vinegar: { ingredient: 5 } },
       text: {
-        en: 'Stir the honey and vinegar into the tomato sauce. Add the cooked eggplant, mix gently, and simmer over low heat for 5-10 minutes so the flavours come together.',
-        tr: 'Balı ve sirkeyi domates sosuna ekleyin. Pişmiş patlıcanları ilave edip nazikçe karıştırın ve tatların birbirine geçmesi için kısık ateşte 5-10 dakika pişirin.',
-        es: 'Incorpora la miel y el vinagre a la salsa de tomate. Añade las berenjenas cocinadas, mezcla con cuidado y deja a fuego suave 5-10 minutos para que se integren los sabores.',
+        en: 'Stir the honey ({amount:honey}) and vinegar ({amount:vinegar}) into the tomato sauce. Add the cooked eggplant, mix gently, and simmer over low heat for 5-10 minutes so the flavours come together.',
+        tr: 'Balı ({amount:honey}) ve sirkeyi ({amount:vinegar}) domates sosuna ekleyin. Pişmiş patlıcanları ilave edip nazikçe karıştırın ve tatların birbirine geçmesi için kısık ateşte 5-10 dakika pişirin.',
+        es: 'Incorpora la miel ({amount:honey}) y el vinagre ({amount:vinegar}) a la salsa de tomate. Añade las berenjenas cocinadas, mezcla con cuidado y deja a fuego suave 5-10 minutos para que se integren los sabores.',
       },
     },
     {

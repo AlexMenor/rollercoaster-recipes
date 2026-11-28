@@ -34,9 +34,26 @@ export interface StepIngredient {
   portion?: 'some' | 'remaining' | 'reserved' | 'divided';
 }
 
+/** Named quantities used as `{amount:name}` in every translation of a step. */
+export type StepAmount =
+  | {
+      /** Reference the ingredient list instead of repeating its base quantity. */
+      ingredient: number;
+      /** Use only for a known measured split, e.g. 0.5 for half the total. */
+      fraction?: number;
+    }
+  | {
+      /** A derived quantity, e.g. reserved pasta water, at default servings. */
+      amount: number;
+      amountMax?: number;
+      unit: Unit;
+    };
+
 export interface Step {
   ingredients?: StepIngredient[];
+  amounts?: Record<string, StepAmount>;
   illustration?: StepIllustration;
+  /** Inline amounts use `{amount:name}`, resolved from `amounts`. */
   text: Localized<string>;
   photo?: ImageMetadata;
   /** Reuse the recipe's single picture source for a finished-dish step. */

@@ -85,24 +85,27 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { onion: { ingredient: 4 }, tomato: { ingredient: 0 }, potato: { ingredient: 1 } },
       text: {
-        en: 'Cut the half onion into two pieces and quarter the tomato. Peel the potato and cut it into slices.',
-        tr: 'Yarım soğanı iki parçaya, domatesi dört parçaya kesin. Patatesi soyup dilimleyin.',
-        es: 'Corta la media cebolla en dos y el tomate en cuatro trozos. Pela la patata y córtala en rodajas.',
+        en: 'Cut the onion ({amount:onion}) into two pieces and quarter the tomato ({amount:tomato}). Peel the potato ({amount:potato}) and cut it into slices.',
+        tr: 'Soğanı ({amount:onion}) iki parçaya, domatesi ({amount:tomato}) dört parçaya kesin. Patatesi ({amount:potato}) soyup dilimleyin.',
+        es: 'Corta la cebolla ({amount:onion}) en dos y el tomate ({amount:tomato}) en cuatro trozos. Pela la patata ({amount:potato}) y córtala en rodajas.',
       },
     },
     {
+      amounts: { oil: { ingredient: 8 } },
       text: {
-        en: 'Heat the olive oil in a pot over medium heat.',
-        tr: 'Zeytinyağını bir tencerede orta ateşte ısıtın.',
-        es: 'Calienta el aceite de oliva en una cazuela a fuego medio.',
+        en: 'Heat the olive oil ({amount:oil}) in a pot over medium heat.',
+        tr: 'Zeytinyağını ({amount:oil}) bir tencerede orta ateşte ısıtın.',
+        es: 'Calienta el aceite de oliva ({amount:oil}) en una cazuela a fuego medio.',
       },
     },
     {
+      amounts: { garlic: { ingredient: 3 }, bay: { ingredient: 5 }, cumin: { ingredient: 7 } },
       text: {
-        en: 'Add the unpeeled garlic cloves, onion, bay leaves, tomato, and cumin if using. Sauté for a couple of minutes.',
-        tr: 'Kabuklu sarımsakları, soğanı, defne yapraklarını, domatesi ve kullanıyorsanız kimyonu ekleyin. Birkaç dakika kavurun.',
-        es: 'Añade los ajos sin pelar, la cebolla, el laurel, el tomate y el comino si lo usas. Rehoga un par de minutos.',
+        en: 'Add the unpeeled garlic cloves ({amount:garlic}), onion, bay leaves ({amount:bay}), tomato, and cumin ({amount:cumin}) if using. Sauté for a couple of minutes.',
+        tr: 'Kabuklu sarımsakları ({amount:garlic}), soğanı, defne yapraklarını ({amount:bay}), domatesi ve kullanıyorsanız kimyonu ({amount:cumin}) ekleyin. Birkaç dakika kavurun.',
+        es: 'Añade los ajos sin pelar ({amount:garlic}), la cebolla, el laurel ({amount:bay}), el tomate y el comino ({amount:cumin}) si lo usas. Rehoga un par de minutos.',
       },
     },
     {
@@ -113,17 +116,19 @@ const recipe: Recipe = {
       },
     },
     {
+      amounts: { paprika: { ingredient: 6 } },
       text: {
-        en: 'Lower the heat and add the paprika. Stir for 1 minute so it does not burn.',
-        tr: 'Ateşi kısın ve tatlı füme toz kırmızı biberi ekleyin. Yanmaması için 1 dakika karıştırın.',
-        es: 'Baja el fuego y añade el pimentón. Remueve durante 1 minuto para que no se queme.',
+        en: 'Lower the heat and add the paprika ({amount:paprika}). Stir for 1 minute so it does not burn.',
+        tr: 'Ateşi kısın ve tatlı füme toz kırmızı biberi ({amount:paprika}) ekleyin. Yanmaması için 1 dakika karıştırın.',
+        es: 'Baja el fuego y añade el pimentón ({amount:paprika}). Remueve durante 1 minuto para que no se queme.',
       },
     },
     {
+      amounts: { water: { ingredient: 9 }, chili: { ingredient: 2 }, salt: { ingredient: 10 } },
       text: {
-        en: 'Pour in the water and add the dried chili, cut into two pieces if it is large. Season with salt to taste and raise the heat.',
-        tr: 'Suyu ve kuru acı biberi ekleyin. Biber büyükse iki parçaya kesin. Damak tadınıza göre tuz ekleyip ateşi yükseltin.',
-        es: 'Añade el agua y la guindilla, cortada en dos trozos si es grande. Sala al gusto y sube el fuego.',
+        en: 'Pour in the water ({amount:water}) and add the dried chili ({amount:chili}), cut into two pieces if it is large. Season with salt ({amount:salt}) to taste and raise the heat.',
+        tr: 'Suyu ({amount:water}) ve kuru acı biberi ({amount:chili}) ekleyin. Biber büyükse iki parçaya kesin. Damak tadınıza göre tuz ({amount:salt}) ekleyip ateşi yükseltin.',
+        es: 'Añade el agua ({amount:water}) y la guindilla ({amount:chili}), cortada en dos trozos si es grande. Añade sal ({amount:salt}) al gusto y sube el fuego.',
       },
     },
     {

@@ -2,12 +2,14 @@ import { useState, type ReactNode } from 'react';
 import IngredientList, { type IngredientRow } from './IngredientList';
 import ServingControl from './ServingControl';
 import StepIllustration, { type StepImage } from './StepIllustration';
-import type { StepIngredient } from '../data/recipes/types';
+import type { StepAmount, StepIngredient } from '../data/recipes/types';
 import type { UiStrings } from '../data/ui';
 import { formatAmount } from '../lib/format';
+import { resolveStepText } from '../lib/step-amounts';
 
 export interface PreparationStep {
   text: string;
+  amounts?: Record<string, StepAmount>;
   ingredients?: StepIngredient[];
   image?: StepImage;
   imageAlt: string;
@@ -54,14 +56,18 @@ export default function RecipePreparation({ ingredients, steps, servings, labels
               </div>}
               <div className="min-w-0">
                 <h3 className="m-0 mb-3 text-xl text-accent-700">{labels.step} {i + 1}</h3>
-                <p className="m-0 text-base leading-relaxed">{step.text}</p>
+                <p className="m-0 text-base leading-relaxed">{resolveStepText(step.text, step.amounts, ingredients, scale, labels.units).map((part, j) =>
+                  part.kind === 'amount'
+                    ? <strong key={j} className="step-amount">{part.text}</strong>
+                    : part.text,
+                )}</p>
                 {!!step.ingredients?.length && (
                   <div className="mt-4 border-t border-dashed border-ink/20 pt-3">
                     <p className="m-0 mb-2 text-xs font-bold uppercase tracking-wider text-ink/65">{labels.forThisStep}</p>
                     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
                       {step.ingredients.map((use, j) => {
                         const ing = ingredients[use.ingredient];
-                        const amount = formatAmount(ing.amount === undefined ? undefined : ing.amount * scale,
+                        const amount = use.portion ? '' : formatAmount(ing.amount === undefined ? undefined : ing.amount * scale,
                           ing.unit, labels.units, ing.amountMax === undefined ? undefined : ing.amountMax * scale);
                         return <li key={j} className="rounded-lg border border-ink/15 bg-bg/60 px-3 py-2 text-sm leading-snug">
                           {use.portion && <span className="mb-1 block text-xs text-ink/65">{labels.portion[use.portion]}</span>}

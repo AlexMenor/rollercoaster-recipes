@@ -52,31 +52,35 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { potatoes: { ingredient: 0 } },
       text: {
-        en: 'Peel the potatoes, slice them into rounds that do not need to be very thin, and leave them soaking in water.',
-        tr: 'Patatesleri soyun, çok ince olması gerekmeyen dilimler halinde kesin ve suda bekletin.',
-        es: 'Pela las patatas, córtalas en láminas que no tienen por qué ser muy finas y déjalas a remojo en agua.',
+        en: 'Peel the potatoes ({amount:potatoes}), slice them into rounds that do not need to be very thin, and leave them soaking in water.',
+        tr: 'Patatesleri ({amount:potatoes}) soyun, çok ince olması gerekmeyen dilimler halinde kesin ve suda bekletin.',
+        es: 'Pela las patatas ({amount:potatoes}), córtalas en láminas que no tienen por qué ser muy finas y déjalas a remojo en agua.',
       },
     },
     {
+      amounts: { onion: { ingredient: 2 } },
       text: {
-        en: 'Slice the onion.',
-        tr: 'Soğanı doğrayın.',
-        es: 'Corta la cebolla.',
+        en: 'Slice the onion ({amount:onion}).',
+        tr: 'Soğanı ({amount:onion}) doğrayın.',
+        es: 'Corta la cebolla ({amount:onion}).',
       },
     },
     {
+      amounts: { oil: { ingredient: 1 }, salt: { ingredient: 4 } },
       text: {
-        en: 'Set out two pans: a medium one for the onion and a large one for the potatoes. Add a little oil, the onion, and salt to the medium pan. Cover and cook gently over medium heat. In the large pan, heat enough oil to cover the potatoes, add the potatoes, and cover. Leave both pans cooking over medium heat for about 40 minutes without stirring. The potatoes should break apart at the lightest touch.',
-        tr: 'İki tava hazırlayın: soğan için orta boy, patates için büyük bir tava. Orta boy tavaya biraz yağ, soğan ve tuz ekleyin. Kapağını kapatıp orta ateşte yavaşça pişirin. Büyük tavada patatesleri örtecek kadar yağ ısıtın, patatesleri ekleyip kapağını kapatın. İki tavayı da orta ateşte, karıştırmadan yaklaşık 40 dakika pişirin. Patatesler en hafif dokunuşta dağılmalıdır.',
-        es: 'Pon dos sartenes: una mediana para la cebolla y una grande para las patatas. En la mediana añade un poco de aceite, la cebolla y sal. Tapa y cocina suavemente a fuego medio. En la grande calienta suficiente aceite para cubrir las patatas, añade las patatas y tapa. Deja las dos sartenes a fuego medio unos 40 minutos, sin remover. Al final, las patatas deben romperse apenas al tocarlas.',
+        en: 'Use olive oil ({amount:oil} in total) and salt ({amount:salt} in total, to taste), divided between the following uses. Set out two pans: a medium one for the onion and a large one for the potatoes. Add a little oil, the onion, and salt to the medium pan. Cover and cook gently over medium heat. In the large pan, heat enough oil to cover the potatoes, add the potatoes, and cover. Leave both pans cooking over medium heat for about 40 minutes without stirring. The potatoes should break apart at the lightest touch.',
+        tr: 'Zeytinyağını (toplam {amount:oil}) ve tuzu (toplam {amount:salt}, damak tadınıza göre) aşağıdaki kullanımlar arasında paylaştırın. İki tava hazırlayın: soğan için orta boy, patates için büyük bir tava. Orta boy tavaya biraz yağ, soğan ve tuz ekleyin. Kapağını kapatıp orta ateşte yavaşça pişirin. Büyük tavada patatesleri örtecek kadar yağ ısıtın, patatesleri ekleyip kapağını kapatın. İki tavayı da orta ateşte, karıştırmadan yaklaşık 40 dakika pişirin. Patatesler en hafif dokunuşta dağılmalıdır.',
+        es: 'Reparte el aceite de oliva ({amount:oil} en total) y la sal ({amount:salt} en total, al gusto) entre los siguientes usos. Pon dos sartenes: una mediana para la cebolla y una grande para las patatas. En la mediana añade un poco de aceite, la cebolla y sal. Tapa y cocina suavemente a fuego medio. En la grande calienta suficiente aceite para cubrir las patatas, añade las patatas y tapa. Deja las dos sartenes a fuego medio unos 40 minutos, sin remover. Al final, las patatas deben romperse apenas al tocarlas.',
       },
     },
     {
+      amounts: { eggs: { ingredient: 3 } },
       text: {
-        en: 'While they cook, crack the eggs into a large bowl, the bowl that will later hold the whole mixture. Beat them gently without incorporating air for a creamier tortilla.',
-        tr: 'Pişerken yumurtaları, daha sonra tüm karışımı alacak büyük bir kaseye kırın. Daha kremamsı bir tortilla için havalandırmadan nazikçe çırpın.',
-        es: 'Mientras se cocinan, casca los huevos en un bol grande, donde después irá toda la mezcla. Bátelos suavemente sin meter aire para que la tortilla quede más cremosa.',
+        en: 'While they cook, crack the eggs ({amount:eggs}) into a large bowl, the bowl that will later hold the whole mixture. Beat them gently without incorporating air for a creamier tortilla.',
+        tr: 'Pişerken yumurtaları ({amount:eggs}), daha sonra tüm karışımı alacak büyük bir kaseye kırın. Daha kremamsı bir tortilla için havalandırmadan nazikçe çırpın.',
+        es: 'Mientras se cocinan, casca los huevos ({amount:eggs}) en un bol grande, donde después irá toda la mezcla. Bátelos suavemente sin meter aire para que la tortilla quede más cremosa.',
       },
     },
     {

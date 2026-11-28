@@ -47,28 +47,31 @@ const recipe: Recipe = {
     {
       illustration: 'rinse',
       ingredients: [{ ingredient: 0 }],
+      amounts: { rice: { ingredient: 0 } },
       text: {
-        en: 'Rinse the rice very well until the water runs as clear as possible, then drain. There is no need to soak it.',
-        tr: 'Pirinci, suyu olabildiğince berraklaşana kadar çok iyi yıkayın ve süzün. Bekletmenize gerek yok.',
-        es: 'Lava muy bien el arroz hasta que el agua salga lo más clara posible y escúrrelo. No hace falta dejarlo en remojo.',
+        en: 'Rinse the rice ({amount:rice}) very well until the water runs as clear as possible, then drain. There is no need to soak it.',
+        tr: 'Pirinci ({amount:rice}), suyu olabildiğince berraklaşana kadar çok iyi yıkayın ve süzün. Bekletmenize gerek yok.',
+        es: 'Lava muy bien el arroz ({amount:rice}) hasta que el agua salga lo más clara posible y escúrrelo. No hace falta dejarlo en remojo.',
       },
     },
     {
       illustration: 'meltButter',
       ingredients: [{ ingredient: 2 }, { ingredient: 3 }, { ingredient: 0 }],
+      amounts: { butter: { ingredient: 2 }, oil: { ingredient: 3 }, rice: { ingredient: 0 } },
       text: {
-        en: 'Melt the butter with the vegetable oil in a pot. Add the rice and sauté over medium heat for 2-3 minutes.',
-        tr: 'Tereyağını sıvı yağla birlikte tencerede eritin. Pirinci ekleyip orta ateşte 2-3 dakika kavurun.',
-        es: 'Derrite la mantequilla con el aceite vegetal en una olla. Añade el arroz y rehógalo a fuego medio durante 2-3 minutos.',
+        en: 'Melt the butter ({amount:butter}) with the vegetable oil ({amount:oil}) in a pot. Add the rice ({amount:rice}) and sauté over medium heat for 2-3 minutes.',
+        tr: 'Tereyağını ({amount:butter}) sıvı yağla ({amount:oil}) birlikte tencerede eritin. Pirinci ({amount:rice}) ekleyip orta ateşte 2-3 dakika kavurun.',
+        es: 'Derrite la mantequilla ({amount:butter}) con el aceite vegetal ({amount:oil}) en una olla. Añade el arroz ({amount:rice}) y rehógalo a fuego medio durante 2-3 minutos.',
       },
     },
     {
       illustration: 'addWater',
       ingredients: [{ ingredient: 1 }, { ingredient: 4 }],
+      amounts: { water: { ingredient: 1 }, salt: { ingredient: 4 } },
       text: {
-        en: 'Add the hot water and salt. Wait for it to come to a boil over medium heat.',
-        tr: 'Sıcak suyu ve tuzu ekleyin. Orta ateşte kaynamasını bekleyin.',
-        es: 'Añade el agua caliente y la sal. Espera a que hierva a fuego medio.',
+        en: 'Add the hot water ({amount:water}) and salt ({amount:salt}). Wait for it to come to a boil over medium heat.',
+        tr: 'Sıcak suyu ({amount:water}) ve tuzu ({amount:salt}) ekleyin. Orta ateşte kaynamasını bekleyin.',
+        es: 'Añade el agua caliente ({amount:water}) y la sal ({amount:salt}). Espera a que hierva a fuego medio.',
       },
     },
     {

@@ -39,10 +39,11 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { oats: { ingredient: 0 }, milk: { ingredient: 1 }, cinnamon: { ingredient: 2 }, peel: { ingredient: 3 } },
       text: {
-        en: 'Put the oats, milk, cinnamon, and orange peel if using into a saucepan. Stir to combine.',
-        tr: 'Yulafı, sütü, tarçını ve kullanıyorsanız portakal kabuğunu bir tencereye alın. Birleşene kadar karıştırın.',
-        es: 'Pon los copos de avena, la leche, la canela y, si la usas, la piel de naranja en una cazuela. Remueve para mezclar.',
+        en: 'Put the oats ({amount:oats}), milk ({amount:milk}), cinnamon ({amount:cinnamon}), and orange peel ({amount:peel}) if using into a saucepan. Stir to combine.',
+        tr: 'Yulafı ({amount:oats}), sütü ({amount:milk}), tarçını ({amount:cinnamon}) ve kullanıyorsanız portakal kabuğunu ({amount:peel}) bir tencereye alın. Birleşene kadar karıştırın.',
+        es: 'Pon los copos de avena ({amount:oats}), la leche ({amount:milk}), la canela ({amount:cinnamon}) y, si la usas, la piel de naranja ({amount:peel}) en una cazuela. Remueve para mezclar.',
       },
     },
     {

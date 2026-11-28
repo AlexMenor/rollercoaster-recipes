@@ -66,24 +66,27 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { sugar: { ingredient: 0 }, orange: { ingredient: 1 }, eggs: { ingredient: 2 } },
       text: {
-        en: 'Put the sugar, orange with its peel and flesh, and eggs into a food processor. Blend for 3 minutes at 37°C and speed 5.',
-        tr: 'Şekeri, kabuğu ve içiyle portakalı, yumurtaları mutfak robotuna alın. 37°C’de, 5. hızda 3 dakika karıştırın.',
-        es: 'Pon el azúcar, la naranja con su piel y pulpa, y los huevos en un robot de cocina. Tritura 3 minutos a 37 °C y velocidad 5.',
+        en: 'Put the sugar ({amount:sugar}), orange with its peel and flesh ({amount:orange}), and eggs ({amount:eggs}) into a food processor. Blend for 3 minutes at 37°C and speed 5.',
+        tr: 'Şekeri ({amount:sugar}), kabuğu ve içiyle portakalı ({amount:orange}), yumurtaları ({amount:eggs}) mutfak robotuna alın. 37°C’de, 5. hızda 3 dakika karıştırın.',
+        es: 'Pon el azúcar ({amount:sugar}), la naranja con su piel y pulpa ({amount:orange}), y los huevos ({amount:eggs}) en un robot de cocina. Tritura 3 minutos a 37 °C y velocidad 5.',
       },
     },
     {
+      amounts: { oil: { ingredient: 3 }, yogurt: { ingredient: 4 } },
       text: {
-        en: 'Add the olive oil and yogurt. Mix for 15 seconds at speed 2.5.',
-        tr: 'Zeytinyağını ve yoğurdu ekleyin. 2,5. hızda 15 saniye karıştırın.',
-        es: 'Añade el aceite de oliva y el yogur. Mezcla 15 segundos a velocidad 2,5.',
+        en: 'Add the olive oil ({amount:oil}) and yogurt ({amount:yogurt}). Mix for 15 seconds at speed 2.5.',
+        tr: 'Zeytinyağını ({amount:oil}) ve yoğurdu ({amount:yogurt}) ekleyin. 2,5. hızda 15 saniye karıştırın.',
+        es: 'Añade el aceite de oliva ({amount:oil}) y el yogur ({amount:yogurt}). Mezcla 15 segundos a velocidad 2,5.',
       },
     },
     {
+      amounts: { flour: { ingredient: 5 }, bakingPowder: { ingredient: 6 }, salt: { ingredient: 7 } },
       text: {
-        en: 'Add the cake flour, baking powder, and a pinch of salt. Mix for 15 seconds at speed 3.',
-        tr: 'Kek ununu, kabartma tozunu ve bir tutam tuzu ekleyin. 3. hızda 15 saniye karıştırın.',
-        es: 'Añade la harina de repostería, la levadura química y una pizca de sal. Mezcla 15 segundos a velocidad 3.',
+        en: 'Add the cake flour ({amount:flour}), baking powder ({amount:bakingPowder} packet), and salt ({amount:salt}). Mix for 15 seconds at speed 3.',
+        tr: 'Kek ununu ({amount:flour}), kabartma tozunu ({amount:bakingPowder} paket) ve tuzu ({amount:salt}) ekleyin. 3. hızda 15 saniye karıştırın.',
+        es: 'Añade la harina de repostería ({amount:flour}), la levadura química ({amount:bakingPowder} sobre) y sal ({amount:salt}). Mezcla 15 segundos a velocidad 3.',
       },
     },
     {

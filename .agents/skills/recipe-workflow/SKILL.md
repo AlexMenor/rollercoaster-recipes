@@ -19,6 +19,7 @@ Use this skill for recipe additions or recipe-content/image updates in the Rolle
 - Use the `Recipe` type exactly: practical times in minutes, a scalable `servings` range, supported units, optional ingredients marked with `optional: true`, and localized names for every ingredient and step.
 - Supply a non-empty, unique, culturally natural slug for each of `en`, `tr`, and `es`. Keep all translations in the same record so routes, language switching, and sitemap alternates remain connected.
 - Write an index summary and a longer recipe-page summary for every locale. Keep the content faithful to the user's stated recipe, and do not invent mandatory ingredients or steps.
+- Use the inline amount system in `docs/instruction-amounts.md` for measured ingredients in preparation steps. Reference ingredient indices through `amounts` and keep the same token names in all three translations. Run `npm test` after changing steps or ingredient references.
 
 ## Spotify checkpoint
 

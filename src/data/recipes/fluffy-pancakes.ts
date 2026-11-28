@@ -87,17 +87,19 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      amounts: { flour: { ingredient: 0 }, bakingPowder: { ingredient: 1 }, soda: { ingredient: 2 }, sugar: { ingredient: 3 }, salt: { ingredient: 4 } },
       text: {
-        en: 'In a bowl, mix the flour, baking powder, baking soda, sugar, and salt.',
-        tr: 'Bir kapta unu, kabartma tozunu, karbonatı, şekeri ve tuzu karıştırın.',
-        es: 'En un bol, mezcla la harina, la levadura química, el bicarbonato, el azúcar y la sal.',
+        en: 'In a bowl, mix the flour ({amount:flour}), baking powder ({amount:bakingPowder}), baking soda ({amount:soda}), sugar ({amount:sugar}), and salt ({amount:salt}).',
+        tr: 'Bir kapta unu ({amount:flour}), kabartma tozunu ({amount:bakingPowder}), karbonatı ({amount:soda}), şekeri ({amount:sugar}) ve tuzu ({amount:salt}) karıştırın.',
+        es: 'En un bol, mezcla la harina ({amount:flour}), la levadura química ({amount:bakingPowder}), el bicarbonato ({amount:soda}), el azúcar ({amount:sugar}) y la sal ({amount:salt}).',
       },
     },
     {
+      amounts: { buttermilk: { ingredient: 5 }, eggs: { ingredient: 6 }, butter: { ingredient: 7 }, vanilla: { ingredient: 8 } },
       text: {
-        en: 'In another bowl, whisk together the buttermilk, eggs, melted butter or neutral oil, and vanilla extract.',
-        tr: 'Başka bir kapta buttermilk, yumurta, eritilmiş tereyağı veya nötr aromalı sıvı yağ ve vanilya özütünü çırpın.',
-        es: 'En otro bol, bate el buttermilk con los huevos, la mantequilla derretida o el aceite de sabor neutro y el extracto de vainilla.',
+        en: 'In another bowl, whisk together the buttermilk ({amount:buttermilk}), eggs ({amount:eggs}), melted butter or neutral oil ({amount:butter}), and vanilla extract ({amount:vanilla}).',
+        tr: 'Başka bir kapta buttermilk ({amount:buttermilk}), yumurta ({amount:eggs}), eritilmiş tereyağı veya nötr aromalı sıvı yağ ({amount:butter}) ve vanilya özütünü ({amount:vanilla}) çırpın.',
+        es: 'En otro bol, bate el buttermilk ({amount:buttermilk}) con los huevos ({amount:eggs}), la mantequilla derretida o el aceite de sabor neutro ({amount:butter}) y el extracto de vainilla ({amount:vanilla}).',
       },
     },
     {
@@ -109,9 +111,9 @@ const recipe: Recipe = {
     },
     {
       text: {
-        en: 'Heat a lightly greased pan over medium-low heat. Pour about ¼ cup of batter (60 ml) into the pan for each pancake, cooking in batches.',
-        tr: 'Hafifçe yağlanmış tavayı orta-kısık ateşte ısıtın. Her pankek için yaklaşık ¼ cup (60 ml) hamur dökerek partiler halinde pişirin.',
-        es: 'Calienta una sartén ligeramente engrasada a fuego medio-bajo. Vierte aproximadamente ¼ de taza de masa (60 ml) por tortita y cocina por tandas.',
+        en: 'Heat a lightly greased pan over medium-low heat. Pour a small ladleful of batter into the pan for each pancake, cooking in batches.',
+        tr: 'Hafifçe yağlanmış tavayı orta-kısık ateşte ısıtın. Her pankek için küçük bir kepçe hamur dökerek partiler halinde pişirin.',
+        es: 'Calienta una sartén ligeramente engrasada a fuego medio-bajo. Vierte un cucharón pequeño de masa por tortita y cocina por tandas.',
       },
     },
     {
