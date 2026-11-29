@@ -101,22 +101,25 @@ const recipe: Recipe = {
   ],
   steps: [
     {
-      amounts: { onion: { ingredient: 2 }, carrot: { ingredient: 3 } },
+      ingredients: [{ ingredient: 8 }, { ingredient: 2 }, { ingredient: 3 }],
+      amounts: { garlic: { ingredient: 8 }, onion: { ingredient: 2 }, carrot: { ingredient: 3 } },
       text: {
-        en: 'Finely chop the onion ({amount:onion}) and carrot ({amount:carrot}). If using garlic, finely chop it too.',
-        tr: 'Soğanı ({amount:onion}) ve havucu ({amount:carrot}) ince ince doğrayın. Sarımsak kullanıyorsanız onu da ince doğrayın.',
-        es: 'Pica muy fina la cebolla ({amount:onion}) y la zanahoria ({amount:carrot}). Si usas ajo, pícalo también.',
+        en: 'Finely chop the onion ({amount:onion}) and carrot ({amount:carrot}). If using garlic ({amount:garlic}), finely chop it too.',
+        tr: 'Soğanı ({amount:onion}) ve havucu ({amount:carrot}) ince ince doğrayın. Sarımsak ({amount:garlic}) kullanıyorsanız onu da ince doğrayın.',
+        es: 'Pica muy fina la cebolla ({amount:onion}) y la zanahoria ({amount:carrot}). Si usas ajo ({amount:garlic}), pícalo también.',
       },
     },
     {
-      amounts: { salt: { ingredient: 6 }, oil: { ingredient: 5 } },
+      ingredients: [{ ingredient: 2 }, { ingredient: 3 }, { ingredient: 6, portion: 'divided' }, { ingredient: 5 }],
+      amounts: { onion: { ingredient: 2 }, carrot: { ingredient: 3 }, salt: { ingredient: 6 }, oil: { ingredient: 5 } },
       text: {
-        en: 'Measure out the salt ({amount:salt}) for the sauce. Heat the olive oil ({amount:oil}) in a wide pan over medium heat. Add the onion, carrot, and some of that salt. Cook for 8-10 minutes, stirring now and then, until very soft but not browned.',
-        tr: 'Sos için tuzu ({amount:salt}) ölçün. Zeytinyağını ({amount:oil}) geniş bir tavada orta ateşte ısıtın. Soğanı, havucu ve ölçtüğünüz tuzun bir kısmını ekleyin. Ara sıra karıştırarak iyice yumuşayana ancak kızarmayana kadar 8-10 dakika pişirin.',
-        es: 'Mide la sal ({amount:salt}) para la salsa. Calienta el aceite de oliva ({amount:oil}) en una sartén amplia a fuego medio. Añade la cebolla, la zanahoria y parte de esa sal. Cocina 8-10 minutos, removiendo de vez en cuando, hasta que quede muy tierno sin dorarse.',
+        en: 'Measure out the salt ({amount:salt}) for the sauce. Heat the olive oil ({amount:oil}) in a wide pan over medium heat. Add the onion ({amount:onion}), carrot ({amount:carrot}), and some of that salt. Cook for 8-10 minutes, stirring now and then, until very soft but not browned.',
+        tr: 'Sos için tuzu ({amount:salt}) ölçün. Zeytinyağını ({amount:oil}) geniş bir tavada orta ateşte ısıtın. Soğanı ({amount:onion}), havucu ({amount:carrot}) ve ölçtüğünüz tuzun bir kısmını ekleyin. Ara sıra karıştırarak iyice yumuşayana ancak kızarmayana kadar 8-10 dakika pişirin.',
+        es: 'Mide la sal ({amount:salt}) para la salsa. Calienta el aceite de oliva ({amount:oil}) en una sartén amplia a fuego medio. Añade la cebolla ({amount:onion}), la zanahoria ({amount:carrot}) y parte de esa sal. Cocina 8-10 minutos, removiendo de vez en cuando, hasta que quede muy tierno sin dorarse.',
       },
     },
     {
+      ingredients: [{ ingredient: 1 }, { ingredient: 8 }],
       amounts: { beef: { ingredient: 1 }, garlic: { ingredient: 8 } },
       text: {
         en: 'Raise the heat slightly, add the ground beef ({amount:beef}) and garlic ({amount:garlic}) if using, then break the beef up with a spatula. Cook until it loses its raw color and browns a little. To develop good color and flavor, do not stir too often: break up the beef, let it cook for 1-2 minutes, then stir and repeat.',
@@ -125,6 +128,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 9 }, { ingredient: 4 }, { ingredient: 7 }, { ingredient: 10 }, { ingredient: 11 }, { ingredient: 6, portion: 'remaining' }],
       amounts: { wine: { ingredient: 9 }, tomato: { ingredient: 4 }, pepper: { ingredient: 7 }, oregano: { ingredient: 10 }, bay: { ingredient: 11 } },
       text: {
         en: 'If using wine ({amount:wine}), pour it in and let it bubble for 1-2 minutes until nearly evaporated. Add the passata ({amount:tomato}), pepper ({amount:pepper}), remaining salt, and the oregano ({amount:oregano}) or bay leaf ({amount:bay}) if using.',
@@ -133,6 +137,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Simmer over low to medium-low heat for 20-30 minutes, stirring occasionally. If you would like to cook it longer, even better: it can simmer gently for 2-3 hours. Taste and adjust the salt.',
         tr: 'Kısık ile orta-kısık ateş arasında, ara sıra karıştırarak 20-30 dakika pişirin. Daha uzun pişirmek isterseniz daha da iyi olur: sos 2-3 saat kısık ateşte rahatlıkla pişebilir. Tadına bakıp tuzunu ayarlayın.',
@@ -140,6 +145,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 0 }],
       amounts: { pastaWater: { amount: 1, unit: 'cup' }, pasta: { ingredient: 0 } },
       text: {
         en: 'Near the end of the simmering time, cook the pasta ({amount:pasta}) in well-salted boiling water until just al dente. Reserve {amount:pastaWater} of the cooking water, then drain.',
@@ -148,11 +154,12 @@ const recipe: Recipe = {
       },
     },
     {
-      amounts: { parmesan: { ingredient: 12 } },
+      ingredients: [{ ingredient: 0 }, { ingredient: 12 }],
+      amounts: { pasta: { ingredient: 0 }, parmesan: { ingredient: 12 } },
       text: {
-        en: 'Toss the pasta with the ragù in the pan for 1 minute, loosening with a little reserved pasta water if needed. Finish with Parmesan ({amount:parmesan}).',
-        tr: 'Makarnayı ragù sosuyla tavada 1 dakika karıştırın, gerekirse ayırdığınız makarna suyundan biraz ekleyin. Parmesanla ({amount:parmesan}) bitirin.',
-        es: 'Mezcla la pasta con el ragú en la sartén durante 1 minuto, añadiendo un poco del agua reservada si hace falta. Termina con parmesano ({amount:parmesan}).',
+        en: 'Toss the cooked pasta ({amount:pasta} before cooking) with the ragù in the pan for 1 minute, loosening with a little reserved pasta water if needed. Finish with Parmesan ({amount:parmesan}).',
+        tr: 'Makarnayı ({amount:pasta}, haşlamadan önceki miktar) ragù sosuyla tavada 1 dakika karıştırın, gerekirse ayırdığınız makarna suyundan biraz ekleyin. Parmesanla ({amount:parmesan}) bitirin.',
+        es: 'Mezcla la pasta ({amount:pasta} antes de cocer) con el ragú en la sartén durante 1 minuto, añadiendo un poco del agua reservada si hace falta. Termina con parmesano ({amount:parmesan}).',
       },
     },
   ],

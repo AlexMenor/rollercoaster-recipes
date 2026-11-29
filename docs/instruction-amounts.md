@@ -19,8 +19,19 @@ text: {
 
 Indices refer to the recipe's shared ingredient array, starting at zero. Token
 names are shared across locales; their positions can differ. Do not repeat a
-measured ingredient's numeric value in a step. Add an amount when first preparing
-or using an ingredient, without repeating it for every subsequent mention.
+measured ingredient's numeric value in a step. Add an amount in each step that
+prepares or adds an ingredient, even when an earlier preparation step already
+states its quantity. For example, give the potato amount both when peeling it
+and when adding it to the broth. A later step that only cooks a combined mixture
+does not need to enumerate the ingredients again.
+
+Every step also declares its `ingredients` references. These drive the shared
+"For this step" ingredient display across all recipes, including unmeasured
+optional toppings. Use an empty array for steps with no separate ingredient
+preparation or addition. Each measured use without a `portion` qualifier needs
+an inline amount in that same step.
+When a later assembly step repeats a weight for a cooked ingredient, identify it
+as the weight before cooking so it is not mistaken for a new cooked-weight target.
 
 The renderer applies `selected servings / default servings` and uses the same
 localized units and fraction formatter as the ingredient list. Both ends of a
@@ -47,5 +58,6 @@ so placeholders never appear in search instructions. React renders text and
 
 `npm test` checks the resolver and every recipe in all three locales across its
 entire serving range. It also catches missing translations, unused tokens,
-invalid ingredient references, and measured ingredients missing an inline amount.
+invalid ingredient references, missing per-step ingredient lists, and measured
+uses missing an inline amount in the step where they are prepared or added.
 Run `npm run build` to verify server rendering and structured data.

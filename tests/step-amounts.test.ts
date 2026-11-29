@@ -57,7 +57,25 @@ test('unresolved, unmeasured, and invalid references fail instead of displaying 
 for (const recipe of recipes) {
   test(`${recipe.id}: all translations reference the same amounts and scale across the serving range`, () => {
     const referenced = new Set<number>();
+    const stepIngredients = new Set<number>();
     for (const step of recipe.steps) {
+      assert.ok(step.ingredients, `${recipe.id}: preparation step is missing ingredient references`);
+      const stepReferences = new Set(Object.values(step.amounts ?? {})
+        .filter((source) => 'ingredient' in source)
+        .map((source) => source.ingredient));
+      const used = new Set<number>();
+      for (const use of step.ingredients) {
+        assert.ok(recipe.ingredients[use.ingredient], `${recipe.id}: unknown step ingredient ${use.ingredient}`);
+        assert.ok(!used.has(use.ingredient), `${recipe.id}: repeated step ingredient ${use.ingredient}`);
+        used.add(use.ingredient);
+        stepIngredients.add(use.ingredient);
+        if (recipe.ingredients[use.ingredient].amount !== undefined && !use.portion) {
+          assert.ok(stepReferences.has(use.ingredient), `${recipe.id}: ingredient ${use.ingredient} needs an inline amount in the step where it is used`);
+        }
+      }
+      for (const ingredient of stepReferences) {
+        assert.ok(used.has(ingredient), `${recipe.id}: inline ingredient ${ingredient} is missing from the step ingredient list`);
+      }
       const names = Object.keys(step.amounts ?? {}).sort();
       for (const locale of ['en', 'tr', 'es'] as const) {
         const tokens = [...step.text[locale].matchAll(/\{amount:([^{}]+)\}/g)].map((m) => m[1]);
@@ -81,7 +99,40 @@ for (const recipe of recipes) {
       }
     }
     recipe.ingredients.forEach((ingredient, index) => {
+      assert.ok(stepIngredients.has(index), `${recipe.id}: ingredient ${index} is never linked to a preparation step`);
       if (ingredient.amount !== undefined) assert.ok(referenced.has(index), `${recipe.id}: measured ingredient ${index} missing inline amount`);
     });
   });
 }
+
+test('broth shows the potato amount when adding it, as well as when preparing it', () => {
+  const recipe = recipes.find((recipe) => recipe.id === 'caldo-valiente')!;
+  const step = recipe.steps[3];
+  for (const locale of ['en', 'tr', 'es'] as const) {
+    const amounts = resolveStepText(step.text[locale], step.amounts, recipe.ingredients, 2, ui[locale].units)
+      .filter((part) => part.kind === 'amount').map((part) => part.text);
+    assert.deepEqual(amounts, ['2']);
+  }
+});
+
+test('kofte mixing step includes quantities for every ingredient, including those prepared earlier', () => {
+  const recipe = recipes.find((recipe) => recipe.id === 'turkish-kofte')!;
+  const step = recipe.steps[2];
+  assert.deepEqual(step.ingredients!.map((use) => use.ingredient).sort((a, b) => a - b),
+    recipe.ingredients.map((_, index) => index));
+  for (const locale of ['en', 'tr', 'es'] as const) {
+    assert.equal(resolveStepText(step.text[locale], step.amounts, recipe.ingredients, 0.5, ui[locale].units)
+      .filter((part) => part.kind === 'amount').length, recipe.ingredients.length);
+  }
+});
+
+test('tortilla assembly repeats the prepared ingredient amounts and identifies the raw potato weight', () => {
+  const recipe = recipes.find((recipe) => recipe.id === 'spanish-potato-omelette')!;
+  const step = recipe.steps[6];
+  assert.deepEqual(step.ingredients.map((use) => use.ingredient).sort((a, b) => a - b), [0, 2, 3]);
+  for (const locale of ['en', 'tr', 'es'] as const) {
+    const parts = resolveStepText(step.text[locale], step.amounts, recipe.ingredients, 0.5, ui[locale].units);
+    assert.deepEqual(parts.filter((part) => part.kind === 'amount').map((part) => part.text), ['½ kg', '4', '½']);
+  }
+  assert.match(step.text.en, /raw potatoes/);
+});

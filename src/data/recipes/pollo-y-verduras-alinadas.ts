@@ -158,13 +158,16 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }],
+      amounts: { chicken: { ingredient: 0 } },
       text: {
-        en: 'Preheat the oven to 210°C. Use boneless, skinless chicken thighs, or chicken breast as an alternative.',
-        tr: 'Fırını 210°C’ye ısıtın. Kemiksiz, derisiz tavuk üst but veya alternatif olarak tavuk göğsü kullanın.',
-        es: 'Precalienta el horno a 210 °C. Usa contramuslos deshuesados y sin piel, o pechuga de pollo como alternativa.',
+        en: 'Preheat the oven to 210°C. Use boneless, skinless chicken thighs ({amount:chicken}), or chicken breast as an alternative.',
+        tr: 'Fırını 210°C’ye ısıtın. Kemiksiz, derisiz tavuk üst but ({amount:chicken}) veya alternatif olarak tavuk göğsü kullanın.',
+        es: 'Precalienta el horno a 210 °C. Usa contramuslos deshuesados y sin piel ({amount:chicken}), o pechuga de pollo como alternativa.',
       },
     },
     {
+      ingredients: [{ ingredient: 9 }, { ingredient: 12 }, { ingredient: 10 }, { ingredient: 11 }, { ingredient: 14 }, { ingredient: 13 }, { ingredient: 8 }],
       amounts: { juice: { ingredient: 9 }, garlic: { ingredient: 12 }, zest: { ingredient: 10 }, oregano: { ingredient: 11 }, salt: { ingredient: 14 }, pepper: { ingredient: 13 }, oil: { ingredient: 8 } },
       text: {
         en: 'Grate or finely chop the garlic ({amount:garlic}). Squeeze the lemons to get {amount:juice} of juice. Put the juice, zest ({amount:zest}) if using, the garlic, oregano ({amount:oregano}), salt ({amount:salt}), and black pepper ({amount:pepper}) in a jar with a lid. Add a little more juice if you prefer it sharper. Shake to help dissolve the salt, add the olive oil ({amount:oil}), and shake again.',
@@ -173,6 +176,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 4 }, { ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }],
       amounts: { onion: { ingredient: 4 }, zucchini: { ingredient: 1 }, pepper: { ingredient: 2 }, tomato: { ingredient: 3 } },
       text: {
         en: 'Halve the onion ({amount:onion}). Cut the zucchini ({amount:zucchini}) into thick half-moons, the red pepper ({amount:pepper}) into large squares, and the tomato ({amount:tomato}) into wedges. Put all the vegetables in a large bowl.',
@@ -181,6 +185,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 5 }, { ingredient: 6 }, { ingredient: 0 }],
       amounts: { greenOlives: { ingredient: 5 }, blackOlives: { ingredient: 6 }, chicken: { ingredient: 0 } },
       text: {
         en: 'Pit the green olives ({amount:greenOlives}) and black olives ({amount:blackOlives}) if you prefer. Add them and the chicken ({amount:chicken}) to the bowl with the vegetables. Shake the dressing again, pour all of it into the bowl, and mix well until everything is evenly coated.',
@@ -189,6 +194,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Transfer the chicken, vegetables, olives, and all the dressing from the bowl to a large roasting tray. Spread everything in a single layer, with the chicken and as many vegetables as possible touching the bottom. You can fold the thighs slightly to fit them in.',
         tr: 'Tavuğu, sebzeleri, zeytinleri ve kasedeki sosun tamamını geniş bir fırın tepsisine aktarın. Tavuk ve mümkün olduğunca çok sebze tepsinin tabanına değecek şekilde hepsini tek kat halinde yayın. Sığdırmak için butları hafifçe katlayabilirsiniz.',
@@ -196,6 +202,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 7 }],
       amounts: { herbs: { ingredient: 7 } },
       text: {
         en: 'Roast at 210°C for 25 minutes, then check that the chicken is cooked through and the vegetables are tender. If needed, continue roasting a little longer, checking frequently so the chicken does not become dry or tough. The time will vary with the size and cut of the chicken. If using parsley or other fresh herbs ({amount:herbs} small handful), chop them and sprinkle them over the cooked dish. Serve with the pan juices.',

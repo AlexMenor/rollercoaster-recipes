@@ -66,6 +66,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }, { ingredient: 1 }, { ingredient: 2 }],
       amounts: { sugar: { ingredient: 0 }, orange: { ingredient: 1 }, eggs: { ingredient: 2 } },
       text: {
         en: 'Put the sugar ({amount:sugar}), orange with its peel and flesh ({amount:orange}), and eggs ({amount:eggs}) into a food processor. Blend for 3 minutes at 37°C and speed 5.',
@@ -74,6 +75,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 3 }, { ingredient: 4 }],
       amounts: { oil: { ingredient: 3 }, yogurt: { ingredient: 4 } },
       text: {
         en: 'Add the olive oil ({amount:oil}) and yogurt ({amount:yogurt}). Mix for 15 seconds at speed 2.5.',
@@ -82,6 +84,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 5 }, { ingredient: 6 }, { ingredient: 7 }],
       amounts: { flour: { ingredient: 5 }, bakingPowder: { ingredient: 6 }, salt: { ingredient: 7 } },
       text: {
         en: 'Add the cake flour ({amount:flour}), baking powder ({amount:bakingPowder} packet), and salt ({amount:salt}). Mix for 15 seconds at speed 3.',
@@ -90,6 +93,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Grease a cake tin and pour in the batter. Bake at 180°C for 30 minutes.',
         tr: 'Bir kek kalıbını yağlayın ve hamuru içine dökün. 180°C’de 30 dakika pişirin.',

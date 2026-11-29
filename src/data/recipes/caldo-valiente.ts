@@ -85,6 +85,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 4 }, { ingredient: 0 }, { ingredient: 1 }],
       amounts: { onion: { ingredient: 4 }, tomato: { ingredient: 0 }, potato: { ingredient: 1 } },
       text: {
         en: 'Cut the onion ({amount:onion}) into two pieces and quarter the tomato ({amount:tomato}). Peel the potato ({amount:potato}) and cut it into slices.',
@@ -93,6 +94,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 8 }],
       amounts: { oil: { ingredient: 8 } },
       text: {
         en: 'Heat the olive oil ({amount:oil}) in a pot over medium heat.',
@@ -101,21 +103,25 @@ const recipe: Recipe = {
       },
     },
     {
-      amounts: { garlic: { ingredient: 3 }, bay: { ingredient: 5 }, cumin: { ingredient: 7 } },
+      ingredients: [{ ingredient: 4 }, { ingredient: 0 }, { ingredient: 3 }, { ingredient: 5 }, { ingredient: 7 }],
+      amounts: { onion: { ingredient: 4 }, tomato: { ingredient: 0 }, garlic: { ingredient: 3 }, bay: { ingredient: 5 }, cumin: { ingredient: 7 } },
       text: {
-        en: 'Add the unpeeled garlic cloves ({amount:garlic}), onion, bay leaves ({amount:bay}), tomato, and cumin ({amount:cumin}) if using. Sauté for a couple of minutes.',
-        tr: 'Kabuklu sarımsakları ({amount:garlic}), soğanı, defne yapraklarını ({amount:bay}), domatesi ve kullanıyorsanız kimyonu ({amount:cumin}) ekleyin. Birkaç dakika kavurun.',
-        es: 'Añade los ajos sin pelar ({amount:garlic}), la cebolla, el laurel ({amount:bay}), el tomate y el comino ({amount:cumin}) si lo usas. Rehoga un par de minutos.',
+        en: 'Add the unpeeled garlic cloves ({amount:garlic}), onion ({amount:onion}), bay leaves ({amount:bay}), tomato ({amount:tomato}), and cumin ({amount:cumin}) if using. Sauté for a couple of minutes.',
+        tr: 'Kabuklu sarımsakları ({amount:garlic}), soğanı ({amount:onion}), defne yapraklarını ({amount:bay}), domatesi ({amount:tomato}) ve kullanıyorsanız kimyonu ({amount:cumin}) ekleyin. Birkaç dakika kavurun.',
+        es: 'Añade los ajos sin pelar ({amount:garlic}), la cebolla ({amount:onion}), el laurel ({amount:bay}), el tomate ({amount:tomato}) y el comino ({amount:cumin}) si lo usas. Rehoga un par de minutos.',
       },
     },
     {
+      ingredients: [{ ingredient: 1 }],
+      amounts: { potato: { ingredient: 1 } },
       text: {
-        en: 'Add the potato and sauté for another 3-4 minutes.',
-        tr: 'Patatesi ekleyip 3-4 dakika daha kavurun.',
-        es: 'Incorpora la patata y rehoga 3-4 minutos más.',
+        en: 'Add the potato ({amount:potato}) and sauté for another 3-4 minutes.',
+        tr: 'Patatesi ({amount:potato}) ekleyip 3-4 dakika daha kavurun.',
+        es: 'Incorpora la patata ({amount:potato}) y rehoga 3-4 minutos más.',
       },
     },
     {
+      ingredients: [{ ingredient: 6 }],
       amounts: { paprika: { ingredient: 6 } },
       text: {
         en: 'Lower the heat and add the paprika ({amount:paprika}). Stir for 1 minute so it does not burn.',
@@ -124,6 +130,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 9 }, { ingredient: 2 }, { ingredient: 10 }],
       amounts: { water: { ingredient: 9 }, chili: { ingredient: 2 }, salt: { ingredient: 10 } },
       text: {
         en: 'Pour in the water ({amount:water}) and add the dried chili ({amount:chili}), cut into two pieces if it is large. Season with salt ({amount:salt}) to taste and raise the heat.',
@@ -132,6 +139,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Once it boils, cover and simmer over low heat for about 45 minutes.',
         tr: 'Kaynamaya başlayınca kapağını kapatın ve kısık ateşte yaklaşık 45 dakika pişirin.',
@@ -139,6 +147,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Remove and discard the tomato skins, garlic skins, and bay leaves. Lift the cooked vegetables out of the broth, blend them, then stir them back into the broth to give it more body.',
         tr: 'Domates ve sarımsak kabuklarını ve defne yapraklarını çıkarıp atın. Pişmiş sebzeleri tencereden alın, blenderdan geçirip çorbaya geri ekleyin. Böylece çorba daha kıvamlı olur.',

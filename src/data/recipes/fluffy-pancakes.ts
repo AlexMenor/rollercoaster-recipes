@@ -87,6 +87,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }, { ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }, { ingredient: 4 }],
       amounts: { flour: { ingredient: 0 }, bakingPowder: { ingredient: 1 }, soda: { ingredient: 2 }, sugar: { ingredient: 3 }, salt: { ingredient: 4 } },
       text: {
         en: 'In a bowl, mix the flour ({amount:flour}), baking powder ({amount:bakingPowder}), baking soda ({amount:soda}), sugar ({amount:sugar}), and salt ({amount:salt}).',
@@ -95,6 +96,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 5 }, { ingredient: 6 }, { ingredient: 7 }, { ingredient: 8 }],
       amounts: { buttermilk: { ingredient: 5 }, eggs: { ingredient: 6 }, butter: { ingredient: 7 }, vanilla: { ingredient: 8 } },
       text: {
         en: 'In another bowl, whisk together the buttermilk ({amount:buttermilk}), eggs ({amount:eggs}), melted butter or neutral oil ({amount:butter}), and vanilla extract ({amount:vanilla}).',
@@ -103,6 +105,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Pour the wet ingredients into the dry ingredients and stir gently, just until combined. A few lumps are good, so do not overmix. Let the batter rest for 5-10 minutes.',
         tr: 'Sıvı karışımı kuru malzemelerin üzerine dökün ve yalnızca birleşene kadar nazikçe karıştırın. Biraz topak kalması iyidir, fazla karıştırmayın. Hamuru 5-10 dakika dinlendirin.',
@@ -110,6 +113,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Heat a lightly greased pan over medium-low heat. Pour a small ladleful of batter into the pan for each pancake, cooking in batches.',
         tr: 'Hafifçe yağlanmış tavayı orta-kısık ateşte ısıtın. Her pankek için küçük bir kepçe hamur dökerek partiler halinde pişirin.',
@@ -117,6 +121,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Wait until bubbles form on top and the edges look set. Flip each pancake once, then cook for another 1-2 minutes.',
         tr: 'Üst yüzeyde kabarcıklar oluşup kenarlar toparlanana kadar bekleyin. Her pankeki yalnızca bir kez çevirin, ardından 1-2 dakika daha pişirin.',
@@ -124,6 +129,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 9 }, { ingredient: 10 }],
       text: {
         en: 'Stack the pancakes and serve with maple syrup. If you like, put a small pat of butter on top while they are still hot.',
         tr: 'Pankekleri üst üste dizin ve akçaağaç şurubuyla servis edin. İsterseniz henüz sıcakken üzerlerine küçük bir parça tereyağı koyun.',

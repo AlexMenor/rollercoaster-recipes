@@ -99,6 +99,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 1 }, { ingredient: 2 }],
       amounts: { onion: { ingredient: 1 }, garlic: { ingredient: 2 } },
       text: {
         en: 'Grate the onions ({amount:onion}) and gently squeeze out the excess liquid. Crush or finely grate the garlic ({amount:garlic}).',
@@ -107,6 +108,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 5 }, { ingredient: 4 }],
       amounts: { parsley: { ingredient: 5 }, bread: { ingredient: 4 } },
       text: {
         en: 'Wash the parsley ({amount:parsley}), remove the thick stems, and finely chop the leaves. Crumble the soft inside of the bread ({amount:bread} slices). If it is fresh, crumble it directly; if it is very dry, dampen it lightly and squeeze out the excess water. Wholemeal bread works too, and dried breadcrumbs are not essential.',
@@ -115,14 +117,16 @@ const recipe: Recipe = {
       },
     },
     {
-      amounts: { beef: { ingredient: 0 }, egg: { ingredient: 3 }, salt: { ingredient: 6 }, cumin: { ingredient: 7 }, pepper: { ingredient: 8 }, paprika: { ingredient: 9 }, chili: { ingredient: 10 } },
+      ingredients: [{ ingredient: 1 }, { ingredient: 2 }, { ingredient: 4 }, { ingredient: 5 }, { ingredient: 0 }, { ingredient: 3 }, { ingredient: 6 }, { ingredient: 7 }, { ingredient: 8 }, { ingredient: 9 }, { ingredient: 10 }],
+      amounts: { onion: { ingredient: 1 }, garlic: { ingredient: 2 }, bread: { ingredient: 4 }, parsley: { ingredient: 5 }, beef: { ingredient: 0 }, egg: { ingredient: 3 }, salt: { ingredient: 6 }, cumin: { ingredient: 7 }, pepper: { ingredient: 8 }, paprika: { ingredient: 9 }, chili: { ingredient: 10 } },
       text: {
-        en: 'Put the ground beef ({amount:beef}) in a large bowl. Add the onion, garlic, egg ({amount:egg}), crumbled bread, parsley, salt ({amount:salt}), cumin ({amount:cumin}), black pepper ({amount:pepper}), and sweet paprika ({amount:paprika}), plus the chili flakes ({amount:chili}) if using. Knead for 8-10 minutes. There is no need to add oil: the beef already has enough fat.',
-        tr: 'Kıymayı ({amount:beef}) büyük bir kaba koyun. Soğan, sarımsak, yumurta ({amount:egg}), ufalanmış ekmek, maydanoz, tuz ({amount:salt}), kimyon ({amount:cumin}), karabiber ({amount:pepper}) ve tatlı toz kırmızı biberi ({amount:paprika}) ekleyin. İsterseniz pul biberi ({amount:chili}) de ekleyin. 8-10 dakika yoğurun. Kıyma yeterince yağlı olduğu için ekstra yağ eklemenize gerek yok.',
-        es: 'Pon la carne picada ({amount:beef}) en un bol grande. Añade la cebolla, el ajo, el huevo ({amount:egg}), el pan desmenuzado, el perejil, la sal ({amount:salt}), el comino ({amount:cumin}), la pimienta negra ({amount:pepper}) y el pimentón dulce ({amount:paprika}), además de los copos de chile ({amount:chili}) si los usas. Amasa durante 8-10 minutos. No hace falta añadir aceite: la carne ya tiene suficiente grasa.',
+        en: 'Put the ground beef ({amount:beef}) in a large bowl. Add the onion ({amount:onion}), garlic ({amount:garlic}), egg ({amount:egg}), crumbled bread ({amount:bread}), parsley ({amount:parsley}), salt ({amount:salt}), cumin ({amount:cumin}), black pepper ({amount:pepper}), and sweet paprika ({amount:paprika}), plus the chili flakes ({amount:chili}) if using. Knead for 8-10 minutes. There is no need to add oil: the beef already has enough fat.',
+        tr: 'Kıymayı ({amount:beef}) büyük bir kaba koyun. Soğan ({amount:onion}), sarımsak ({amount:garlic}), yumurta ({amount:egg}), ufalanmış ekmek ({amount:bread}), maydanoz ({amount:parsley}), tuz ({amount:salt}), kimyon ({amount:cumin}), karabiber ({amount:pepper}) ve tatlı toz kırmızı biberi ({amount:paprika}) ekleyin. İsterseniz pul biberi ({amount:chili}) de ekleyin. 8-10 dakika yoğurun. Kıyma yeterince yağlı olduğu için ekstra yağ eklemenize gerek yok.',
+        es: 'Pon la carne picada ({amount:beef}) en un bol grande. Añade la cebolla ({amount:onion}), el ajo ({amount:garlic}), el huevo ({amount:egg}), el pan desmenuzado ({amount:bread}), el perejil ({amount:parsley}), la sal ({amount:salt}), el comino ({amount:cumin}), la pimienta negra ({amount:pepper}) y el pimentón dulce ({amount:paprika}), además de los copos de chile ({amount:chili}) si los usas. Amasa durante 8-10 minutos. No hace falta añadir aceite: la carne ya tiene suficiente grasa.',
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Cook a small piece of the mixture all the way through, then taste it and adjust the seasoning of the remaining mixture if needed.',
         tr: 'Baharatları kontrol etmek için harçtan küçük bir parça alıp tamamen pişirin. Tadına bakın ve gerekirse kalan harcın baharatlarını ayarlayın.',
@@ -130,6 +134,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Cover and refrigerate for 3-4 hours.',
         tr: 'Üzerini kapatıp buzdolabında 3-4 saat dinlendirin.',
@@ -137,6 +142,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Preheat the oven to 200°C with conventional top and bottom heat, or 180°C with a fan. Shape the mixture into oval, slightly flattened patties about 1.5-2 cm thick. Space them out on a baking tray lined with baking paper.',
         tr: 'Fırını alt-üst ayarda 200°C veya fanlı ayarda 180°C sıcaklığa ısıtın. Harçtan yaklaşık 1,5-2 cm kalınlığında, oval ve hafif yassı köfteler hazırlayın. Yağlı kâğıt serili tepsiye aralıklı dizin.',
@@ -144,6 +150,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Bake on the middle rack for about 20-25 minutes, turning halfway through. Continue until browned and fully cooked inside. Check with a food thermometer: the center must reach at least 71°C. Cooking time depends on the thickness of the kofte.',
         tr: 'Orta rafta yaklaşık 20-25 dakika pişirin ve pişirmenin ortasında köfteleri çevirin. Dışları kızarana ve içleri tamamen pişene kadar devam edin. Gıda termometresiyle kontrol edin: köftenin merkez sıcaklığı en az 71°C olmalı. Pişirme süresi köftenin kalınlığına göre değişir.',
@@ -151,6 +158,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'For extra browning, you can finish under the grill for 2-3 minutes. Transfer the kofte to a grill-safe tray without baking paper first.',
         tr: 'Daha fazla kızarmaları için son 2-3 dakika ızgara modunu açabilirsiniz. Önce köfteleri yağlı kâğıt olmadan, ızgara moduna uygun bir tepsiye alın.',
@@ -158,6 +166,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'To save some for later, freeze the uncooked kofte separately on a tray before baking. Once solid, transfer them to a freezer bag.',
         tr: 'Fazla köfteleri saklamak için pişirmeden önce çiğ halde, tepside birbirine değmeyecek şekilde dondurun. Donunca buzdolabı poşetine aktarın.',

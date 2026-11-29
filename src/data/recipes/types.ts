@@ -50,7 +50,8 @@ export type StepAmount =
     };
 
 export interface Step {
-  ingredients?: StepIngredient[];
+  /** Ingredients prepared or added here; empty when only continuing a mixture. */
+  ingredients: StepIngredient[];
   amounts?: Record<string, StepAmount>;
   illustration?: StepIllustration;
   /** Inline amounts use `{amount:name}`, resolved from `amounts`. */

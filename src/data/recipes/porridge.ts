@@ -39,6 +39,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }, { ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }],
       amounts: { oats: { ingredient: 0 }, milk: { ingredient: 1 }, cinnamon: { ingredient: 2 }, peel: { ingredient: 3 } },
       text: {
         en: 'Put the oats ({amount:oats}), milk ({amount:milk}), cinnamon ({amount:cinnamon}), and orange peel ({amount:peel}) if using into a saucepan. Stir to combine.',
@@ -47,6 +48,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Cook over medium-low heat, stirring frequently so it does not catch on the bottom, until the oats are soft and the porridge is creamy. Remove the orange peel before serving.',
         tr: 'Yulaf yumuşayıp porridge kremamsı bir kıvam alana kadar, dibe tutmaması için sık sık karıştırarak orta-kısık ateşte pişirin. Servis etmeden önce portakal kabuğunu çıkarın.',

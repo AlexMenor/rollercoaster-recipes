@@ -42,6 +42,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }],
       amounts: { potato: { ingredient: 0 } },
       text: {
         en: 'Heat the oven to 190°C. Line a baking tray with baking paper. Wash the sweet potato ({amount:potato}) and cut it in half lengthwise.',
@@ -50,6 +51,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 1 }, { ingredient: 2 }, { ingredient: 3 }],
       amounts: { oil: { ingredient: 1 }, salt: { ingredient: 2 }, pepper: { ingredient: 3 } },
       text: {
         en: 'Divide the olive oil ({amount:oil}), salt ({amount:salt}), and black pepper ({amount:pepper}) between all the halves. Rub the exposed flesh with the oil, covering every cut surface, then season.',
@@ -58,6 +60,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Place the halves cut-side down on the lined tray, with the flesh touching the paper. Bake for about 45 minutes, until tender when pierced with a knife.',
         tr: 'Yarımları etli kısımları kağıda değecek şekilde, kesik yüzleri aşağı bakacak biçimde tepsiye koyun. Bıçakla kolayca delininceye kadar yaklaşık 45 dakika pişirin.',

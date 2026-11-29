@@ -86,6 +86,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 2 }, { ingredient: 8, portion: 'some' }],
       amounts: { garlic: { ingredient: 2 } },
       text: {
         en: 'Peel and chop the garlic ({amount:garlic}). Heat a drizzle of olive oil in a large frying pan over medium heat and gently fry the garlic until lightly golden. Keep an eye on it and lower the heat if it colours too quickly.',
@@ -94,6 +95,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 1 }, { ingredient: 3 }, { ingredient: 9, portion: 'some' }],
       amounts: { tomato: { ingredient: 1 }, oregano: { ingredient: 3 } },
       text: {
         en: 'Add the crushed tomatoes ({amount:tomato}), oregano ({amount:oregano}), and salt to taste. Cook over medium heat, stirring occasionally, until the sauce thickens. If it splatters, cover the pan partially. If it becomes too dry, add a little water.',
@@ -102,6 +104,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 0 }, { ingredient: 9, portion: 'remaining' }, { ingredient: 8, portion: 'remaining' }],
       amounts: { eggplant: { ingredient: 0 } },
       text: {
         en: 'While the sauce cooks, wash the eggplants ({amount:eggplant}) and remove the stems. You can peel off a few strips of skin if you prefer. Cut into bite-size pieces, put in a bowl, season with salt, and coat generously with olive oil.',
@@ -110,6 +113,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Cook the eggplant in the air fryer at 200°C for 20-30 minutes, checking occasionally, until golden and tender inside. Cook in batches if needed to avoid overcrowding.',
         tr: 'Patlıcanları hava fritözünde 200°C’de 20-30 dakika, ara sıra kontrol ederek dışları kızarıp içleri yumuşayana kadar pişirin. Fazla doldurmamak için gerekirse partiler halinde pişirin.',
@@ -117,14 +121,16 @@ const recipe: Recipe = {
       },
     },
     {
-      amounts: { honey: { ingredient: 4 }, vinegar: { ingredient: 5 } },
+      ingredients: [{ ingredient: 0 }, { ingredient: 4 }, { ingredient: 5 }],
+      amounts: { eggplant: { ingredient: 0 }, honey: { ingredient: 4 }, vinegar: { ingredient: 5 } },
       text: {
-        en: 'Stir the honey ({amount:honey}) and vinegar ({amount:vinegar}) into the tomato sauce. Add the cooked eggplant, mix gently, and simmer over low heat for 5-10 minutes so the flavours come together.',
-        tr: 'Balı ({amount:honey}) ve sirkeyi ({amount:vinegar}) domates sosuna ekleyin. Pişmiş patlıcanları ilave edip nazikçe karıştırın ve tatların birbirine geçmesi için kısık ateşte 5-10 dakika pişirin.',
-        es: 'Incorpora la miel ({amount:honey}) y el vinagre ({amount:vinegar}) a la salsa de tomate. Añade las berenjenas cocinadas, mezcla con cuidado y deja a fuego suave 5-10 minutos para que se integren los sabores.',
+        en: 'Stir the honey ({amount:honey}) and vinegar ({amount:vinegar}) into the tomato sauce. Add the cooked eggplant ({amount:eggplant}), mix gently, and simmer over low heat for 5-10 minutes so the flavours come together.',
+        tr: 'Balı ({amount:honey}) ve sirkeyi ({amount:vinegar}) domates sosuna ekleyin. Pişmiş patlıcanları ({amount:eggplant}) ilave edip nazikçe karıştırın ve tatların birbirine geçmesi için kısık ateşte 5-10 dakika pişirin.',
+        es: 'Incorpora la miel ({amount:honey}) y el vinagre ({amount:vinegar}) a la salsa de tomate. Añade las berenjenas cocinadas ({amount:eggplant}), mezcla con cuidado y deja a fuego suave 5-10 minutos para que se integren los sabores.',
       },
     },
     {
+      ingredients: [{ ingredient: 6 }],
       text: {
         en: 'If using parsley, add it and cook for another couple of minutes. Taste and adjust the salt.',
         tr: 'Maydanoz kullanıyorsanız ekleyip birkaç dakika daha pişirin. Tadına bakıp tuzunu ayarlayın.',
@@ -132,6 +138,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 7 }],
       text: {
         en: 'Optionally, make small wells in the eggplant and tomato mixture in the pan and crack the eggs into them. Cover and cook over low heat until the whites are set and the yolks are cooked to your liking.',
         tr: 'İsteğe bağlı olarak tavadaki patlıcanlı domates karışımında küçük çukurlar açıp yumurtaları içlerine kırın. Kapağını kapatın ve kısık ateşte yumurta akları katılaşıp sarıları istediğiniz kıvama gelene kadar pişirin.',

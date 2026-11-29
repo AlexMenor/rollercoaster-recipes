@@ -37,7 +37,7 @@ Do not use em dashes or en dashes. Use commas, parentheses, colons, or regular h
 
 - When changing a recipe's ingredients, steps, title, summaries, or garnish details, update the English, Turkish, and Spanish versions together so their content remains equivalent.
 - Do not put fixed ingredient quantities or serving counts in preparation steps. Add inline `{amount:name}` tokens backed by the step's `amounts` map, referencing the ingredient index instead of repeating its quantity. See `docs/instruction-amounts.md`. Keep tokens equivalent across English, Turkish, and Spanish. Relative proportions, cooking times, temperatures, and individual piece sizes can remain in the steps.
-- Include dynamic amounts when introducing measured ingredients in the instructions. For unmeasured splits, identify the scaled total and retain words such as "some", "remaining", or "reserved" rather than assigning an invented quantity to each use.
+- Include dynamic amounts in each step that prepares or adds a measured ingredient, even if an earlier step already gives its quantity. Populate each step's `ingredients` references (use an empty list for steps that only continue cooking a mixture) so every recipe has the same per-step ingredient display. For unmeasured splits, identify the scaled total and retain words such as "some", "remaining", or "reserved" rather than assigning an invented quantity to each use.
 
 ## Localized recipe URLs and SEO
 

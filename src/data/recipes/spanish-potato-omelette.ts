@@ -52,6 +52,7 @@ const recipe: Recipe = {
   ],
   steps: [
     {
+      ingredients: [{ ingredient: 0 }],
       amounts: { potatoes: { ingredient: 0 } },
       text: {
         en: 'Peel the potatoes ({amount:potatoes}), slice them into rounds that do not need to be very thin, and leave them soaking in water.',
@@ -60,6 +61,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 2 }],
       amounts: { onion: { ingredient: 2 } },
       text: {
         en: 'Slice the onion ({amount:onion}).',
@@ -68,14 +70,16 @@ const recipe: Recipe = {
       },
     },
     {
-      amounts: { oil: { ingredient: 1 }, salt: { ingredient: 4 } },
+      ingredients: [{ ingredient: 2 }, { ingredient: 0 }, { ingredient: 1, portion: 'divided' }, { ingredient: 4, portion: 'divided' }],
+      amounts: { onion: { ingredient: 2 }, potatoes: { ingredient: 0 }, oil: { ingredient: 1 }, salt: { ingredient: 4 } },
       text: {
-        en: 'Use olive oil ({amount:oil} in total) and salt ({amount:salt} in total, to taste), divided between the following uses. Set out two pans: a medium one for the onion and a large one for the potatoes. Add a little oil, the onion, and salt to the medium pan. Cover and cook gently over medium heat. In the large pan, heat enough oil to cover the potatoes, add the potatoes, and cover. Leave both pans cooking over medium heat for about 40 minutes without stirring. The potatoes should break apart at the lightest touch.',
-        tr: 'Zeytinyağını (toplam {amount:oil}) ve tuzu (toplam {amount:salt}, damak tadınıza göre) aşağıdaki kullanımlar arasında paylaştırın. İki tava hazırlayın: soğan için orta boy, patates için büyük bir tava. Orta boy tavaya biraz yağ, soğan ve tuz ekleyin. Kapağını kapatıp orta ateşte yavaşça pişirin. Büyük tavada patatesleri örtecek kadar yağ ısıtın, patatesleri ekleyip kapağını kapatın. İki tavayı da orta ateşte, karıştırmadan yaklaşık 40 dakika pişirin. Patatesler en hafif dokunuşta dağılmalıdır.',
-        es: 'Reparte el aceite de oliva ({amount:oil} en total) y la sal ({amount:salt} en total, al gusto) entre los siguientes usos. Pon dos sartenes: una mediana para la cebolla y una grande para las patatas. En la mediana añade un poco de aceite, la cebolla y sal. Tapa y cocina suavemente a fuego medio. En la grande calienta suficiente aceite para cubrir las patatas, añade las patatas y tapa. Deja las dos sartenes a fuego medio unos 40 minutos, sin remover. Al final, las patatas deben romperse apenas al tocarlas.',
+        en: 'Use olive oil ({amount:oil} in total) and salt ({amount:salt} in total, to taste), divided between the following uses. Set out two pans: a medium one for the onion and a large one for the potatoes. Add a little oil, the onion ({amount:onion}), and salt to the medium pan. Cover and cook gently over medium heat. In the large pan, heat enough oil to cover the potatoes, add the potatoes ({amount:potatoes}), and cover. Leave both pans cooking over medium heat for about 40 minutes without stirring. The potatoes should break apart at the lightest touch.',
+        tr: 'Zeytinyağını (toplam {amount:oil}) ve tuzu (toplam {amount:salt}, damak tadınıza göre) aşağıdaki kullanımlar arasında paylaştırın. İki tava hazırlayın: soğan için orta boy, patates için büyük bir tava. Orta boy tavaya biraz yağ, soğan ({amount:onion}) ve tuz ekleyin. Kapağını kapatıp orta ateşte yavaşça pişirin. Büyük tavada patatesleri örtecek kadar yağ ısıtın, patatesleri ({amount:potatoes}) ekleyip kapağını kapatın. İki tavayı da orta ateşte, karıştırmadan yaklaşık 40 dakika pişirin. Patatesler en hafif dokunuşta dağılmalıdır.',
+        es: 'Reparte el aceite de oliva ({amount:oil} en total) y la sal ({amount:salt} en total, al gusto) entre los siguientes usos. Pon dos sartenes: una mediana para la cebolla y una grande para las patatas. En la mediana añade un poco de aceite, la cebolla ({amount:onion}) y sal. Tapa y cocina suavemente a fuego medio. En la grande calienta suficiente aceite para cubrir las patatas, añade las patatas ({amount:potatoes}) y tapa. Deja las dos sartenes a fuego medio unos 40 minutos, sin remover. Al final, las patatas deben romperse apenas al tocarlas.',
       },
     },
     {
+      ingredients: [{ ingredient: 3 }],
       amounts: { eggs: { ingredient: 3 } },
       text: {
         en: 'While they cook, crack the eggs ({amount:eggs}) into a large bowl, the bowl that will later hold the whole mixture. Beat them gently without incorporating air for a creamier tortilla.',
@@ -84,6 +88,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Uncover the onion, raise the heat to evaporate its water, and let it caramelize a little, but not too much. Remove it and drain away its oil and moisture in a colander.',
         tr: 'Soğanın kapağını açın, suyunu buharlaştırmak için ateşi yükseltin ve fazla koyulaştırmadan hafifçe karamelize edin. Soğanı alın ve kalan yağ ile nemi süzgeçte süzdürün.',
@@ -91,6 +96,7 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 4, portion: 'remaining' }],
       text: {
         en: 'Drain the oil from the potatoes, reserving it to filter and reuse if you like. Leave a little oil in the pan, raise the heat, and season with salt. Constantly move and break up the potatoes until they form a fairly even mixture, toast just a little, and become very hot. That heat will cook the egg later.',
         tr: 'Patateslerin yağını süzün, isterseniz filtreleyip yeniden kullanmak üzere ayırın. Tavada biraz yağ bırakın, ateşi yükseltin ve tuzlayın. Patatesleri sürekli hareket ettirip kırarak oldukça homojen bir karışım elde edin, hafifçe kızartın ve çok iyice ısıtın. Yumurtayı daha sonra bu ısı pişirecektir.',
@@ -98,13 +104,16 @@ const recipe: Recipe = {
       },
     },
     {
+      ingredients: [{ ingredient: 0 }, { ingredient: 3 }, { ingredient: 2 }],
+      amounts: { potatoes: { ingredient: 0 }, eggs: { ingredient: 3 }, onion: { ingredient: 2 } },
       text: {
-        en: 'Immediately add the very hot potatoes to the bowl of eggs and mix well. Add the onion too, then let the mixture rest for 5 minutes. The egg cooks here, rather than later while the tortilla sets.',
-        tr: 'Çok sıcak patatesleri hemen yumurta kasesine ekleyip iyice karıştırın. Soğanı da ekleyin ve karışımı 5 dakika dinlendirin. Yumurta, tortilla tavada pişerken değil burada pişer.',
-        es: 'Incorpora enseguida las patatas muy calientes al bol de los huevos y mezcla bien. Añade también la cebolla y deja reposar 5 minutos. El huevo se cocina aquí, no más adelante al cuajar la tortilla.',
+        en: 'Immediately add the very hot cooked potatoes (from {amount:potatoes} raw potatoes) to the bowl of beaten eggs ({amount:eggs}) and mix well. Add the prepared onion ({amount:onion}) too, then let the mixture rest for 5 minutes. The egg cooks here, rather than later while the tortilla sets.',
+        tr: 'Çiğ patatesten ({amount:potatoes}) hazırladığınız çok sıcak patatesleri hemen çırpılmış yumurtaların ({amount:eggs}) olduğu kaseye ekleyip iyice karıştırın. Hazırladığınız soğanı ({amount:onion}) da ekleyin ve karışımı 5 dakika dinlendirin. Yumurta, tortilla tavada pişerken değil burada pişer.',
+        es: 'Incorpora enseguida las patatas cocinadas muy calientes (preparadas a partir de {amount:potatoes} de patatas crudas) al bol de los huevos batidos ({amount:eggs}) y mezcla bien. Añade también la cebolla preparada ({amount:onion}) y deja reposar 5 minutos. El huevo se cocina aquí, no más adelante al cuajar la tortilla.',
       },
     },
     {
+      ingredients: [],
       text: {
         en: 'Lightly oil the onion pan, or another medium pan, coating it well so the tortilla releases easily. Heat over medium heat, add the mixture, and cook for 3-4 minutes until a thin layer has set. Turn it out onto a plate, optionally rubbed with a little oil so it slides back easily, then return it to the pan and cook the other side in the same way.',
         tr: 'Soğan tavasını veya başka bir orta boy tavayı hafifçe yağlayın ve tortilla kolayca ayrılsın diye yağın her yere yayılmasını sağlayın. Orta ateşte ısıtın, karışımı ekleyin ve ince bir tabaka oluşana kadar 3-4 dakika pişirin. Bir tabağa ters çevirin. Kolayca tavaya geri kayması için tabağı isterseniz biraz yağlayın. Tortillayı tekrar tavaya koyup diğer yüzünü de aynı şekilde pişirin.',
