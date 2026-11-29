@@ -12,6 +12,7 @@ Use this skill for recipe additions or recipe-content/image updates in the Rolle
 - Read the repository `AGENTS.md` and inspect `src/data/recipes/types.ts`, `src/data/recipes/index.ts`, and a comparable recipe record before choosing the shape of the change.
 - Treat a recipe as one shared record with English, Turkish, and Spanish translations. Keep all three semantically equivalent when the title, summaries, ingredients, steps, optional details, or garnish changes.
 - Preserve user-authored, unrelated working-tree changes. Do not commit, push, or publish unless requested.
+- When committing and pushing is requested, follow the deployment instructions in `AGENTS.md`: production deploys from `origin/main`, so complete the push to `main` unless the user explicitly limits the work to another branch, a PR, or local changes.
 
 ## Recipe record
 

@@ -12,6 +12,13 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Deployment
+
+- The production website deploys from `origin/main`.
+- When the user asks to commit and push completed changes, push the validated changes to `main` unless they explicitly request branch-only, PR-only, or local-only work. Pushing a working branch or opening a PR does not complete deployment.
+- Fetch the latest `main` and preserve any remote changes before pushing. Never force-push `main`.
+- A successful push to `main` triggers deployment. Verify deployment status when available, and distinguish a triggered deployment from a confirmed live update.
+
 ## Writing
 
 Do not use em dashes or en dashes. Use commas, parentheses, colons, or regular hyphens instead.
